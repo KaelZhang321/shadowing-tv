@@ -1,4 +1,4 @@
-# Parrot Shadowing TV · 鹦鹉跟读 TV
+# <img src="assets/brand-logo.png" width="44" align="absmiddle" alt="Parrot Shadowing TV logo"> Parrot Shadowing TV · 鹦鹉跟读 TV
 
 [English](README.md) | [简体中文](#简体中文) · [Project Site](https://KaelZhang321.github.io/shadowing-tv/) · [APK](tv/dist/shadowing-tv.apk)
 
@@ -9,6 +9,11 @@ voice comparison, spaced-review vocabulary, and an optional LLM tutor behind a s
 
 > **v1.4.0** (versionCode 5) — Full-catalog sync (764 playable courses), whole-sentence
 > segmentation algorithm, 10-foot layout rebuild, and a brand-new logo & identity.
+
+<p align="center">
+  <img src="assets/screens/home-v14.png" width="900" alt="Parrot Shadowing TV home screen on Android TV">
+</p>
+<p align="center"><sub>Home screen · 764-course online library / 首页 · 764 门在线课程</sub></p>
 
 ## Highlights
 
@@ -28,6 +33,19 @@ voice comparison, spaced-review vocabulary, and an optional LLM tutor behind a s
   LLM tutor proxied by the server (API key never reaches the TV).
 - **8-week study plan** — baseline vs. current WPM / pause metrics, daily goal, review queue,
   and easy/hard alternation.
+
+## Screenshots / 界面预览
+
+Real 1920×1080 captures from the Android TV verification archive (click to view full size).
+来自 Android TV 实机验证档案的 1920×1080 截图（点击可查看原图）。
+
+| | |
+|---|---|
+| <a href="tv/docs/screenshots/04_shelf_cards.png"><img src="tv/docs/screenshots/04_shelf_cards.png" width="440" alt="Course shelf and filters"></a><br>**Course shelf & filters** · 语料册与筛选 | <a href="tv/docs/screenshots/08_practice_main.png"><img src="tv/docs/screenshots/08_practice_main.png" width="440" alt="Seven-step shadowing practice"></a><br>**7-step shadowing** · 七步跟读主屏 |
+| <a href="tv/docs/screenshots/21_compare.png"><img src="tv/docs/screenshots/21_compare.png" width="440" alt="Recording A/B comparison"></a><br>**Voice A/B compare** · 录音与原声对比 | <a href="tv/docs/screenshots/23_summary.png"><img src="tv/docs/screenshots/23_summary.png" width="440" alt="Practice summary"></a><br>**Section summary** · 练习总结 |
+| <a href="tv/docs/screenshots/38_level_test.png"><img src="tv/docs/screenshots/38_level_test.png" width="440" alt="CEFR placement test"></a><br>**CEFR self-test** · 听力自测定级 | <a href="tv/docs/screenshots/50_stats_plan.png"><img src="tv/docs/screenshots/50_stats_plan.png" width="440" alt="8-week study plan"></a><br>**8-week plan & progress** · 8 周计划与学习记录 |
+
+More captures (59 screenshots in total) are in [`tv/docs/screenshots/`](tv/docs/screenshots/); see the [bilingual project site](https://KaelZhang321.github.io/shadowing-tv/#gallery) for the full gallery.
 
 ## Architecture
 
@@ -99,6 +117,8 @@ belong to their respective creators and platforms; this project does not redistr
 
 > **v1.4.0**（versionCode 5）—— 全站课程同步（764 门可播课程）、整句切分算法、
 > 10-foot 布局重构，以及全新品牌名称与 Logo。
+
+界面截图见上方 [Screenshots / 界面预览](#screenshots--界面预览)，完整图库见[项目介绍页](https://KaelZhang321.github.io/shadowing-tv/#gallery)。
 
 **核心能力**
 

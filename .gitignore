@@ -1,0 +1,39 @@
+# --- Secrets / signing material (NEVER publish) ---
+tv/shadow.jks
+*.jks
+*.keystore
+*.pem
+*.p12
+.env
+.env.*
+
+# --- Python / Node ---
+__pycache__/
+*.py[cod]
+node_modules/
+.pytest_cache/
+
+# --- Local build outputs ---
+tv/build/
+*.class
+*.dex
+*.ap_
+*.o
+
+# --- Generated / scraped data & third-party dictionary sources ---
+# Regenerate with the scripts in tools/ (see data/README.md)
+data/*.json
+data/dict_src/
+/tmp/
+*.log
+err.txt
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# --- WorkBuddy sidecars ---
+*.miora

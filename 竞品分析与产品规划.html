@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影子跟读 TV 软件 · 竞品分析与产品规划 v0.7（C 在线形态）</title>
+<style>
+:root{
+  --ink:#1d2430; --ink2:#3c4657; --muted:#77808f; --line:#e5e2dc;
+  --bg:#faf8f4; --card:#ffffff; --soft:#f4f0e9;
+  --orange:#d9611c; --orange-l:#fdf1e6; --orange-d:#a9440d;
+  --green:#2f7d5b; --green-l:#eaf5ee;
+  --blue:#2c5f8a; --blue-l:#eaf1f7;
+  --red:#b5433a; --red-l:#fbecea;
+  --purple:#6b4f9e; --purple-l:#f1edf9;
+  --shadow:0 2px 14px rgba(30,36,48,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 100px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);
+  padding:1px 5px;border-radius:4px;color:var(--orange-d)}
+.hero{background:linear-gradient(135deg,#242e3d 0%,#3a2b28 60%,#7a3a18 100%);color:#fff;
+  padding:54px 0 46px;margin-bottom:34px}
+.hero .wrap{padding-bottom:0}
+.kicker{font-size:12px;letter-spacing:.22em;color:#f4b183;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:34px;line-height:1.35;margin:0 0 12px;letter-spacing:-.5px;font-weight:700}
+.hero p.sub{font-size:16px;color:#d8d4cf;margin:0 0 26px;max-width:800px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#cfcac4}
+.hero-meta span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);
+  padding:5px 12px;border-radius:20px}
+.verdict{background:rgba(255,255,255,.07);border-left:3px solid #f4a259;
+  padding:16px 20px;border-radius:0 10px 10px 0;margin-top:24px;max-width:940px}
+.verdict b{color:#ffc48a}
+.verdict p{margin:0 0 8px;font-size:14.5px;line-height:1.8;color:#efebe6}
+.verdict p:last-child{margin-bottom:0}
+.revision{background:rgba(244,162,89,.13);border:1px solid rgba(244,162,89,.35);
+  border-radius:10px;padding:14px 18px;margin-top:18px;font-size:13.5px;color:#f0e4d8;max-width:940px}
+.revision b{color:#ffc48a}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:38px;align-items:start}
+.toc{position:sticky;top:24px;font-size:13px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:18px 16px;box-shadow:var(--shadow)}
+.toc h4{margin:0 0 12px;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.toc a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink2);border-left:2px solid transparent}
+.toc a:hover{background:var(--soft);text-decoration:none;border-left-color:var(--orange);color:var(--orange-d)}
+section{margin-bottom:52px;scroll-margin-top:24px}
+h2{font-size:23px;margin:0 0 8px;letter-spacing:-.3px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+h2 .num{color:var(--orange);font-size:14px;letter-spacing:.08em;margin-right:12px;font-weight:600}
+h3{font-size:17px;margin:28px 0 12px}
+h4{font-size:14px;margin:18px 0 8px;color:var(--ink2)}
+p{margin:0 0 12px}
+.lead{color:var(--ink2);font-size:15px;margin:14px 0 20px}
+small,.small{font-size:12.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px}
+.card.flat{box-shadow:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{position:static}.grid2,.grid3{grid-template-columns:1fr}
+  .wrap{padding:0 18px 60px}h1{font-size:26px}}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px;
+  letter-spacing:.03em;vertical-align:middle}
+.t-o{background:var(--orange-l);color:var(--orange-d)}
+.t-g{background:var(--green-l);color:var(--green)}
+.t-b{background:var(--blue-l);color:var(--blue)}
+.t-r{background:var(--red-l);color:var(--red)}
+.t-p{background:var(--purple-l);color:var(--purple)}
+.t-n{background:var(--soft);color:var(--ink2)}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0 6px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;color:var(--ink2);font-size:12.5px}
+td:first-child{font-weight:600;color:var(--ink2)}
+tr:nth-child(even) td{background:#fcfbf9}
+.tbl-wrap{overflow-x:auto;border-radius:10px}
+.tbl-wrap table{margin:0}
+.note{background:var(--blue-l);border-left:3px solid var(--blue);padding:13px 16px;
+  border-radius:0 8px 8px 0;font-size:13.5px;color:#254a68;margin:14px 0}
+.warn{background:var(--red-l);border-left:3px solid var(--red);padding:13px 16px;
+  border-radius:0 8px 8px 0;font-size:13.5px;color:#7d302b;margin:14px 0}
+.good{background:var(--green-l);border-left:3px solid var(--green);padding:13px 16px;
+  border-radius:0 8px 8px 0;font-size:13.5px;color:#255b43;margin:14px 0}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:13.5px;margin:8px 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+ul,ol{margin:8px 0 14px;padding-left:22px}
+li{margin:5px 0}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+.stat div{flex:1;min-width:130px;background:var(--soft);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:23px;color:var(--orange-d);line-height:1.3}
+.stat span{font-size:12px;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0}
+.flow .step{flex:1;min-width:130px;background:var(--card);border:1px solid var(--line);
+  border-top:3px solid var(--orange);border-radius:8px;padding:13px 14px;font-size:13px}
+.flow .step b{display:block;font-size:13.5px;margin-bottom:4px}
+.flow .step span{font-size:12px;color:var(--muted);line-height:1.6}
+.flow .arrow{align-self:center;color:var(--orange);font-size:18px}
+.steps{counter-reset:st;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:st;position:relative;padding:11px 14px 11px 48px;background:var(--card);
+  border:1px solid var(--line);border-radius:9px;margin-bottom:8px;font-size:13.5px}
+.steps li:before{content:counter(st);position:absolute;left:12px;top:11px;width:24px;height:24px;
+  border-radius:50%;background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:12px;
+  display:flex;align-items:center;justify-content:center}
+.steps li b{color:var(--orange-d)}
+.road{position:relative;padding-left:26px;margin-top:16px}
+.road:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.road .item{position:relative;margin-bottom:20px}
+.road .item:before{content:"";position:absolute;left:-23px;top:7px;width:10px;height:10px;
+  border-radius:50%;background:var(--orange);border:2px solid var(--bg)}
+.road .item h4{margin:0 0 4px;font-size:15px}
+.road .item .small{margin-bottom:6px;display:block}
+.decision .d{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--purple);
+  border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:12px;font-size:13.5px}
+.decision .d b{color:var(--purple)}
+pre{background:#252c38;color:#e8e4de;padding:16px 18px;border-radius:10px;overflow-x:auto;
+  font-size:12.5px;line-height:1.65;font-family:"SF Mono",Menlo,Consolas,monospace}
+footer{border-top:1px solid var(--line);margin-top:50px;padding-top:22px;font-size:12.5px;color:var(--muted)}
+@media print{.toc{display:none}.layout{grid-template-columns:1fr}.hero{background:#242e3d}
+  .card,.toc{box-shadow:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Product Research · Internal Draft · Revised</div>
+    <h1>影子跟读 TV 软件<br>竞品分析与产品规划 v0.7</h1>
+    <p class="sub">纳入《英语听说高效学习方案（循证版）》的研究结论，按「全新项目、只复用技术架构与踩坑经验、YouTube 假设可访问」重做产品边界；本版进一步锁定 <b>C · 在线直播 YouTube 流</b> 为唯一语料交付形态，并配套输出交互原型。v0.7 在跟读页加入<b>字幕选词查词（词根词缀 / 相似词 / 记忆法，内置开源 Anki 词库）</b>、<b>AI 解析（单词 / 整句）</b>与<b>自定义每步复读次数</b>。</p>
+    <div class="hero-meta">
+      <span>版本 v0.7 · 讨论稿</span><span>2026-12-21</span><span>参考：echo-type.app / parroto.app</span>
+      <span>循证依据：80+ 篇文献（Crossref 核 DOI）</span><span>形态：C 在线流</span><span>家庭内部项目</span>
+    </div>
+    <div class="verdict">
+      <p><b>一句话结论：</b>跟读方法已被商品化，但电视端是空白，且循证文献恰好支持「电视该做的那一半」：<b>语音而非打字、节奏语调而非音素打分、英文字幕而非中文字幕、录音对比而非自动评分、同一段 4–5 遍就换</b>。做一款「客厅里的句子级影子跟读机」，<b>电视端在线直取 YouTube 音视频流与人工 CC 字幕轨</b>，解析成句子级词级时间轴后，遥控器单手走完七步法，不上账号、不上音素级 AI 打分。</p>
+      <p><b>唯一开关项：</b>电视能不能录到音（遥控器语音麦）。C 形态下网络是链路的一部分：在线状态、取流缓冲、下一句预取、字幕轨解析与三级降级都必须在 UI 上可感知、可诊断，但不打断练习。配套原型见 <code>产品原型_C在线.html</code>。</p>
+    </div>
+    <div class="revision">
+      <b>版本沿革：</b>v0.2 起新增第 3 章「循证设计准则」，改为「全新项目：只复用架构与踩过的坑」，语料改为 YouTube、跟读循环改为循证七步法状态机；v0.3 按「YouTube 假设可访问」移除全部网络可达性限制，并列出三种语料交付形态。<br>
+      <b>v0.4 相对 v0.3：</b>按你的拍板<b>只保留 C 在线形态</b>，删除 A 离线包 / B 在线增量的推荐与起步路径；§5 缓冲约束、§6 做/不做清单、§9.1 交付链、§9.4 预取、§10 验收、§11 风险、§12 待拍板同步改写；新增在线取流 / 字幕轨解析 / 预取 / 降级的产品规则，并交付 9 页可交互 HTML 原型（含沉浸 / 纸感双皮肤与设计注记）。<br>
+      <b>v0.5 → v0.6：</b>① 语料从 Parroto 116 门「候选清单」换成 <b>10 个真实 YouTube（TED / TEDx Talks / TED-Ed）视频的完整句子级语料</b>——人工 CC 字幕给文本与句窗、自动字幕给词级时间戳，对齐出 <b>1,366 句 / 228 节 / 1 小时 57 分</b>，原型内所有句子、时间轴、音变难点、语块、wpm 均来自真实数据（详见 §13）；② 按电视遥控器重排操作：1 次 OK 续练、字幕区即主控台、胶囊 6 键、七步法自动推进、扫码配对替代遥控器输 Key（详见 §13.3）；③ 规划稿补齐真实语料口径、长视频小节规则与下一步 P0 探针/20 句在线试做。<br>
+      <b>v0.6 → v0.7：</b>① 跟读页字幕区新增「选词模式」：<code>↑</code> 进选词、<code>← →</code> 逐词移动、<code>OK</code> 打开<b>单词卡</b>（音标 / 释义 / 词根词缀拆解 / 记忆法 / 相似·同根词 / 原句定位与音变），也可直接点字幕里的单词；② 内置<b>开源 Anki 词库</b>（721 词条 / 819 词形 / 131 条词根拆解 / 92 个词根组，离线内嵌 ~174 KB），并新增第 11 页「生词本 · 词库」（生词本 / 本节 / 本视频 / 全部内置 四档，Anki 间隔 1/3/7/15 天）；③ 新增<b>AI 解析浮层</b>：单词 6 段、整句 5 段，未配 STT/LLM Key 时用本地模板（词库 + 真实语料）输出，配 Key 后原生端按同一提示词调 LLM，可展开查看提示词原文；④ <b>复读次数自定义</b>：盲听 / 小声跟读 / 同步朗读 / 不看原文四个自动步骤各 1–8 遍，默认 1/2/1/3 = 7 遍（七步法原配方），4 个预设 + 逐项 ±，<code>T</code> 键随时打开，修改即生效并持久化，跟读提示 / 逐遍 toast / 小结「复读轮次」联动（详见 §14）。
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="layout">
+
+<nav class="toc">
+  <h4>目录</h4>
+  <a href="#s1">1 · 竞品拆解</a>
+  <a href="#s2">2 · 对比与格局</a>
+  <a href="#s3">3 · 循证设计准则 ★</a>
+  <a href="#s4">4 · 五条关键洞察</a>
+  <a href="#s5">5 · 电视场景约束</a>
+  <a href="#s6">6 · 产品定义</a>
+  <a href="#s7">7 · 核心体验与交互</a>
+  <a href="#s8">8 · 全新项目边界 ★</a>
+  <a href="#s9">9 · 技术方案 ★</a>
+  <a href="#s10">10 · 版本路线与验收</a>
+  <a href="#s11">11 · 指标、风险与坑</a>
+  <a href="#s12">12 · 待你拍板</a>
+  <a href="#s13">13 · 真实语料与电视操作优化 ★</a>
+  <a href="#s14">14 · 查词 / Anki / AI / 复读 ★</a>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">01</span>竞品拆解</h2>
+  <p class="lead">两个参考产品代表两条路线：EchoType 是「自带素材 + 四技能闭环」的开源工具箱，Parroto 是「现成课库 + AI 评分 + 游戏化」的商业平台。它们的交集是影子跟读品类的通用骨架；而循版长文给出的，是判断「哪些骨架真的有效」的证据。</p>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+      <h3 style="margin:0">EchoType <span class="tag t-b">开源 / Web + 桌面</span></h3>
+      <span class="small">echo-type.app · GitHub Talljack/echo-type</span>
+    </div>
+    <div class="pill-row"><span class="tag t-n">MIT 免费</span><span class="tag t-n">Next.js 16 + Tauri v2</span><span class="tag t-n">本地 IndexedDB</span><span class="tag t-n">自备 AI Key</span></div>
+    <p><b>主张：</b>"One video or article. Every skill." —— 把你真正想看的 YouTube 视频、文章、PDF、音频变成完整课程，听、说、读、写每一步都给反馈。面向自驱型、习惯自己选材料的学习者，不走固定课纲。</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>模块</th><th>用户做什么</th><th>得到什么</th></tr>
+      <tr><td>Listen 听力</td><td>多源 TTS 朗读、逐词高亮、0.5x–1.5x 变速、点字幕跳播、波形可视化</td><td>听力输入、语音暴露</td></tr>
+      <tr><td>Read / Shadow Reading</td><td>朗读时实时语音识别 + 绿/黄/红三色反馈，Levenshtein 词级准确率；同一素材串联 Listen→Read→Write</td><td>朗读训练、跨技能强化</td></tr>
+      <tr><td>Speak 口语</td><td>50+ 场景角色扮演、自由对话</td><td>实时识别 + 发音评分</td></tr>
+      <tr><td>Write 写作</td><td>对照原文打字，字符级比对、WPM/准确率/错词重练</td><td>拼写与准确率追踪</td></tr>
+      <tr><td>AI 导师 / 水平测 / 复习</td><td>15+ 服务商可插拔、30 题自适应 CEFR、FSRS 间隔重复</td><td>答疑、难度匹配、遗忘曲线复习</td></tr>
+      <tr><td>Library 内容库</td><td>贴 URL / YouTube 抓字幕 / 上传 PDF、音频、文本 / 手输 / 主题词书</td><td>一份素材全模块共享</td></tr>
+    </table></div>
+    <p class="small" style="margin-top:12px"><b>评分技术：</b>浏览器 Web Speech API 为主，桌面端有服务端 STT fallback；可选接 SpeechSuper 拿音素级 IPA 反馈。<b>定价：</b>完全免费、无订阅、无广告，成本在用户自备 API key；云同步需 Google/GitHub 登录。</p>
+    <div class="warn"><b>值得抄：</b>「一份素材复用」与「本地优先、无账号」，以及 Shadow Reading 把同一内容串成闭环。<b>作者自认短板：</b>Write 只是照抄原文、Read 更接近朗读而非阅读理解、文字相似度替代不了完整发音评价，「完成」不等于「掌握」。</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+      <h3 style="margin:0">Parroto <span class="tag t-o">商业 / Web + iOS + Android</span></h3>
+      <span class="small">parroto.app · PARROTO CO., LTD（越南，2025）</span>
+    </div>
+    <div class="pill-row"><span class="tag t-n">3,000+ 课 / A1–C2</span><span class="tag t-n">20+ 主题</span><span class="tag t-n">AI 评分</span><span class="tag t-n">社区 + 游戏化</span><span class="tag t-n">Kawai Startup 2026 冠军</span></div>
+    <p><b>主张：</b>用<b>听写（Dictation）+ 影子跟读（Shadowing）</b>把真实视频变成主动练习，AI 逐步给反馈，再配词汇 SRS、社区、模考和游戏化做留存。核心洞察是「以为自己听懂了」和「真的能打出来、跟出来」之间的落差。</p>
+    <div class="flow">
+      <div class="step"><b>① 选课</b><span>按等级/兴趣：日常对话、电影片段、童话、商务、IPA、BBC/VOA/TED、歌曲、考试听力</span></div><div class="arrow">→</div>
+      <div class="step"><b>② 听写</b><span>听一句逐词打出，AI 即时检查拼写并给纠正建议</span></div><div class="arrow">→</div>
+      <div class="step"><b>③ 跟读录音</b><span>模仿母语者节奏语调，AI 分析发音、语调、连读、流利度</span></div><div class="arrow">→</div>
+      <div class="step"><b>④ 追踪</b><span>进度报告、等级档案、个性化推荐、每日 5–10 分钟计划</span></div>
+    </div>
+    <div class="stat">
+      <div><b>4.8 / 5</b><span>App Store 约 5.7K 评（中国区 4.1 / 10 评）</span></div>
+      <div><b>11 万+</b><span>月活（另有官网 50 万学习者口径，不一致）</span></div>
+      <div><b>33.6 万+</b><span>完成课程；峰值 30 分钟 2,300 并发</span></div>
+      <div><b>$0.99 起</b><span>周 / 月 $2.99–4.99 / 年 $19.99–24.99 / 终身 $59.99–79.99</span></div>
+    </div>
+    <p><b>内容组织值得借鉴：</b>每个 YouTube 视频被切成「课程」，同一课同时衍生 Shadowing 与 Dictation 两种练习，标 A1/A2/B1/B2 等级、时长、来源、练习人数、PRO 标记；按主题聚合（Daily Conversation 97/148、Movie short clip 30/157、IPA 45、TOEIC Listening 267、TED 70…）。免费层给 1,000+ 课、无限听写与跟读 + 基础发音评分，Premium 为 1/3/12 个月<b>一次性买断</b>（非自动续费）。</p>
+    <div class="warn"><b>差评集中区（最该避开的坑）：</b>「影子跟读里没声音，反复试也不行」「允许麦克风了也无法录音」「读得很大声仍判错」「听写判分不准」「App 崩溃/卡顿/加载不出来」「录音回放失败、只录到半句」。即：<b>音频链路稳定性 + 判分宽容度</b>比多加十个功能更重要。</div>
+    <p class="small">技术口径只说 "advanced AI will analyze your speech in real-time"，未披露供应商、无独立第三方准确率验证。第三方评测（iTechGuides）给 EchoType 5.9/10，主要扣在「未公布定价/持续成本不清、功能对想上固定课的人过于臃肿」。</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">02</span>对比矩阵与竞品格局</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>维度</th><th>EchoType</th><th>Parroto</th><th>我们要做的 TV 版</th></tr>
+    <tr><td>性质</td><td>开源 MIT 个人项目</td><td>商业公司（越南）</td><td>全新独立项目、家庭自用</td></tr>
+    <tr><td>核心理念</td><td>同一素材四技能闭环 + AI 可插拔</td><td>听写+跟读 + AI 评分 + 社区游戏化</td><td>循证七步法、一句一句跟到底</td></tr>
+    <tr><td>内容来源</td><td>用户自带（URL/YouTube/PDF/音频）</td><td>3,000+ 精选视频课库；Pro 可贴 YouTube 生成课</td><td><b>YouTube 官方频道 → 在线取流 + 人工 CC 字幕轨 → 句子级时间轴</b></td></tr>
+    <tr><td>端</td><td>Web + 桌面</td><td>Web + iOS + Android</td><td>Android TV 原生（10-foot UI / DPAD）</td></tr>
+    <tr><td>发音评分</td><td>Web Speech + Levenshtein + 可选音素级</td><td>自研/第三方 AI，称含音素/重音/连读</td><td>L0 节奏包络相似度（本地）+ 录音对比</td></tr>
+    <tr><td>AI</td><td>自带 key，15–25+ 服务商</td><td>内置 AI 导师 / 写作 / 口语反馈</td><td>不依赖 LLM（可选后期加）</td></tr>
+    <tr><td>定价</td><td>免费，API 费自理</td><td>免费层 + 周/月/年/终身</td><td>无账号、无付费、无广告</td></tr>
+    <tr><td>主要短板</td><td>无现成课程、评分深度有限、功能臃肿</td><td>音频/录音稳定性差、判分误差、功能堆叠</td><td>麦克风能力不确定、在线取流首帧缓冲与 ToS 边界、人工 CC 字幕校对</td></tr>
+  </table></div>
+
+  <h3>品类玩家速览（2026 年底）</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>产品</th><th>定位 / 特色</th><th>规模 / 评分</th><th>价格</th></tr>
+    <tr><td>Corodomo</td><td>视频影子跟读 1:1 AI coaching，句/词级评分</td><td>越南 4.9/5（946 评）</td><td>免费含 1 AI 小时/月；Plus ≈$6.87/月</td></tr>
+    <tr><td>ELSA Speak</td><td>音素级发音诊断、AI roleplay</td><td>4.7/5（11.4 万评）</td><td>年约 $99.99–159.99</td></tr>
+    <tr><td>Speak</td><td>口语优先、句型→角色扮演→AI 导师</td><td>4.8/5（6.6 万评）</td><td>$17.99/月、$83.99/年</td></tr>
+    <tr><td>Parroto</td><td>听写+跟读+AI 评分+社区/考试</td><td>4.8/5（5K+ 评）</td><td>$2.99–4.99/月，终身 $59.99–79.99</td></tr>
+    <tr><td>TryShadowing</td><td>CEFR 分级课 + 听写 + 跟读 + 语法主题</td><td>免费 20 句/天</td><td>年 $25</td></tr>
+    <tr><td>Hi!Shadow / ShadowingEnglish / ListenLeap / VoiceTube</td><td>YouTube 影片当教材、播客 i+1 分级、双语字幕跟读</td><td>—</td><td>年 NT$2,780–4,490 不等</td></tr>
+    <tr><td>EchoType</td><td>开源四技能 + 自带素材</td><td>编辑评分 5.9/10</td><td>免费</td></tr>
+  </table></div>
+  <div class="note"><b>格局判断：</b>跟读/听写作为「方法」已商品化，差异化只剩四块：<b>素材来源、评分精度、社区/激励、考试绑定</b>。Speak / ELSA / Corodomo 分别占据「对话」「发音诊断」「视频跟读教练」三极；Parroto 靠低价 + 厚免费层 + 本地化社区在东南亚占位，但第三方估算其 App Store 30 天收入不足 $5,000，说明<b>获客不难、付费转化很难</b>。家庭自用项目不用打商业化这场仗，正好可以把资源全押在「链路稳定 + 循证正确」上。</div>
+
+  <h3>行业通行的 8 个功能模块</h3>
+  <div class="grid2">
+    <div class="card flat"><span class="tag t-o">核心</span><h4>1 素材与课库</h4><p class="small">自带分级课库 vs 导入任意素材；电影片段、新闻、TED、播客、VOA/BBC、歌曲、童话、考试听力。</p></div>
+    <div class="card flat"><span class="tag t-o">核心</span><h4>2 跟读引擎</h4><p class="small">听一句 → 延迟半拍跟读 → 录音 → 回放对比。五项关键：逐句循环、变速不变调、可隐藏字幕、原声/录音并排、句子级时间轴。第三方测评指出「录音对比」是多数跟读 App 普遍缺失的一项。</p></div>
+    <div class="card flat"><span class="tag t-b">配套</span><h4>3 听写 Dictation</h4><p class="small">逐词打出、即时比对拼写与错误定位；与跟读互为「听力→输出」配对。</p></div>
+    <div class="card flat"><span class="tag t-b">配套</span><h4>4 AI 语音评分</h4><p class="small">句/词/音节/音素四级；发音、流利度、完整度、语调节奏、重音、连读；绿黄红高亮错词。</p></div>
+    <div class="card flat"><span class="tag t-g">留存</span><h4>5 词汇与 SRS</h4><p class="small">点词查义、语境保存、生词本、FSRS/SM-2 间隔重复。</p></div>
+    <div class="card flat"><span class="tag t-g">留存</span><h4>6 水平测试与难度</h4><p class="small">CEFR 自适应测试、i+1 分级、按等级推荐语速。</p></div>
+    <div class="card flat"><span class="tag t-p">扩展</span><h4>7 输出与 AI 导师</h4><p class="small">角色扮演、自由对话；行业共识是跟读只练「交付」，不练「检索/自己组织句子」。</p></div>
+    <div class="card flat"><span class="tag t-p">扩展</span><h4>8 激励与社交</h4><p class="small">每日计划、连续打卡、排行榜、社区配对、词汇对战、提醒、徽章。</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">03</span>循证设计准则 <span class="tag t-o">v0.2 起核心章节</span></h2>
+  <p class="lead">《英语听说高效学习方案（循证版）》给出 80+ 篇文献、十条核心原则与八个方法。下面把其中与「电视软件」直接相关的结论，逐条翻译为可执行的产品规则——这比任何竞品功能清单都更能决定我们该做什么、不该做什么。</p>
+
+  <h3>3.1 十条原则 → 产品决策映射</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>循证原则（含主要依据）</th><th>产品规则</th></tr>
+    <tr><td>1 只有能听懂的输入才有效：泛听至少懂 90% 词、95% 更好（van Zeeland & Schmitt 2013；Renandya & Jacobs 2016）</td><td>在线会话必须带难度标记；首次启动做三档听力自测定级；推荐只推「听得懂」的档位，太难的自动隐藏</td></tr>
+    <tr><td>2 单词要「耳朵认识」：听到能认出比看到能认出更能预测听力（Zhang & Zhang 2022）</td><td>不做单词拼写/词卡界面；所有词汇暴露都借原声音频发生</td></tr>
+    <tr><td>3 泛听积累量，精听解决「认识却听不出」（Goh 2000；Field 2008；Karlin & Karlin 2023）</td><td>分两个模式：<b>泛听模式</b>（连续播放、只算专注时间）与 <b>精练模式</b>（七步法 + 难点标记）</td></tr>
+    <tr><td>4 看英文字幕不看中文字幕：先英文字幕一遍，再无字幕一遍（Mitterer & McQueen 2009；Kanayama 2026）</td><td><b>字幕策略硬规则</b>：字幕只有「英 / 关」两态，不提供中文；一轮内自动英→关切换</td></tr>
+    <tr><td>5 TED、纪录片的学习效果大于剧集、电影（Sutton & Webb 2026，g=0.93；汉语母语者 g=0.96）</td><td>YouTube 语料源优先级：TED/TED-Ed、纪录片、教育类频道 &gt; 影视剪辑 &gt; 歌曲</td></tr>
+    <tr><td>6 流利度靠同一内容限时重复说（4/3/2），并在轮间升级表达（de Jong & Perfetti 2011；Boers 2014）</td><td>v1.0 加「限时复述」：4→3→2 分钟三遍，同一话题练完 3 遍就换（避免集中重复 6 次的副作用，Suzuki & Hanzawa 2022）</td></tr>
+    <tr><td>7 要有纠错，且「提示你自己改」优于「直接给答案」（d=0.83 vs 0.53，Lyster & Saito 2010；Sun et al. 2026 g=0.92）</td><td>反馈文案写成「再试一次：…」的提示式，不弹「你错了」、不直接给正确版本；不显示红叉</td></tr>
+    <tr><td>8 发音目标是「好懂」不是「没口音」：先练重音、节奏、弱读；/θ ð/ 放最后（Munro & Derwing 1995；Saito 2021；Suzukida & Saito 2021；Jenkins 2002）</td><td>评分维度锁定重音/节奏/停顿/弱读；难点标签按 ★★★ 优先级排序；不做音素级打分</td></tr>
+    <tr><td>9 影子跟读：每周至少 4 次、每次至少 10 分钟、坚持 8 周（Foote & McDonough 2017；Whitworth & Rose 2025 综述 44 项研究）</td><td>首页「本周 3/4 次」与「8 周计划」进度；一次练习默认 10 分钟收尾点，不鼓励无限加练</td></tr>
+    <tr><td>10 和 AI 练口语要用语音不要打字；App 是补充不能代替开口（Bibauw et al. 2022，语音 d=0.84、打字不显著）</td><td><b>TV 端零文本输入</b>：所有交互靠 DPAD + 麦克风；不做听写打字、不做聊天框</td></tr>
+  </table></div>
+  <div class="note"><b>时间结构（Nation 四股线）：</b>意义输入 / 意义输出 / 刻意学习 / 流利度各约 25%，刻意学习不宜超过 25%（Nation 2007, 2026）。对应到产品：泛听模式（输入）、复述与限时复述（输出）、难点标记与音变笔记（刻意学习）、七步法跟读（流利度）四条线都要有入口，但界面上不出现「四股线」这类术语。</div>
+
+  <h3>3.2 影子跟读七步法 → 跟读页状态机（核心设计）</h3>
+  <p class="small">据 Kadota & Tamai 2005（转引自 Hamada 2012）及 Hamada 2014 的流程整理。这是比 v0.1 自定义六步循环更权威的骨架，直接作为主屏状态机。</p>
+  <ol class="steps">
+    <li><b>盲听 1 遍：</b>了解大意（字幕关闭）。</li>
+    <li><b>小声跟读 2 遍（mumbling）：</b>小声跟着嘟囔，只抓节奏语调，不求清楚。</li>
+    <li><b>看原文同步朗读 1–2 遍（parallel reading）：</b>与音频同时读，字幕开启。</li>
+    <li><b>弄懂原文（约 3 分钟）：</b>查清意思，标出难读的地方 → 对应「难点标记」屏幕。</li>
+    <li><b>不看原文跟读 3 遍：</b>比音频晚 0.5–1 秒，紧紧跟上，字幕关闭。</li>
+    <li><b>单练难点（约 3 分钟）：</b>反复练卡住的音和句子，只重播被标记的句子。</li>
+    <li><b>边理解边跟读 1 遍并录音（content shadowing）：</b>一边跟读一边想意思，然后与原音对比，找出 2–3 处差距。</li>
+  </ol>
+  <div class="good"><b>电视化落地：</b>七步不需要七个按钮。屏幕顶部画 7 个进度点，步骤 1/2/3/5 由系统自动按次数推进（每步结束有 1 秒提示条），只有步骤 4（标记难点）、6（选择难点）、7（OK 开始录音 / 对比）需要遥控器；全程 ←→ 换句、OK 确认。另提供「快练 3 步」模式（盲听 → 同步朗读 → 录音对比）给时间紧的时候，但默认走完整七步。</div>
+
+  <h3>3.3 选材门槛与字幕策略（写成语料筛选器的硬参数）</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>参数</th><th>循证数值</th><th>落到语料管线</th></tr>
+    <tr><td>跟读材料难度</td><td>比水平稍低，每 100 词生词 ≤2–3 个（Kadota，转引自 Hamada 2012, 2014）</td><td>用词频表估生词率，超阈值不进跟读池（可进泛听池）</td></tr>
+    <tr><td>片段长度</td><td>1–3 分钟、有原文、语速自然，最好单人讲述或两人对话；30 秒片段优于 5 分钟</td><td>长视频按字幕标点切成 30–90 秒「小节」，每节再拆句</td></tr>
+    <tr><td>泛听材料难度</td><td>懂 90% 以上，最好 95%；低于 90% 理解很不稳定</td><td>按三档听力自测（90%+ 泛听 / 70–90% 精练 / &lt;70% 暂缓）分流语料</td></tr>
+    <tr><td>语速</td><td>约 200 wpm 明显降低中低水平理解，降到约 150 wpm 够用，再慢无益（Griffiths 1990）</td><td>变速档位 0.8x（过渡）/ 1.0x，不提供 0.5x 以下；熟悉后自动回 1.0x</td></tr>
+    <tr><td>字幕</td><td>英文字幕组听力提高 16.9%，无字幕 7.1%，母语字幕 0%（Birulés-Muntané & Soto-Faraco 2016）；母语字幕干扰语音感知（Mitterer & McQueen 2009）</td><td>字幕两态：英 / 关；一轮内英→关；<b>只请求人工 CC 英文轨，不请求 / 不缓存中文轨</b>（怕忍不住打开）</td></tr>
+    <tr><td>重复次数</td><td>同一段跟读 4–5 遍后进步停滞（Shiki et al. 2010）；难度一易一难交替优于恒定难度（Hamada 2012, 2014）</td><td>单句累计 4–5 遍自动推进并禁止死磕；排课按易/难交替</td></tr>
+    <tr><td>训练剂量</td><td>每周 ≥4 次、每次 ≥10 分钟、8 周（Foote & McDonough 2017）</td><td>首页周目标 + 8 周计划；一次练习 ≈10 分钟</td></tr>
+  </table></div>
+
+  <h3>3.4 一材四用 → TV 无打字版</h3>
+  <p>循证方案把每天核心 30 分钟定义为「用同一段 1–3 分钟、有原文的音频，依次完成：听（预测→听大意→逐句听写→对照原文→记音变，10 分钟）→ 跟（七步法 + 录音对比，10 分钟）→ 说（合上原文复述，5 分钟）→ 存（摘 3–5 个语块做卡片，5 分钟）」。电视端把需要打字的环节换成等价的语音动作：</p>
+  <div class="flow">
+    <div class="step"><b>听 10′</b><span>预测提示 → 盲听大意 → 逐句重听 → <b>按 OK 标记难点</b>（替代听写）→ 音变笔记由在线字幕轨预标注</span></div><div class="arrow">→</div>
+    <div class="step"><b>跟 10′</b><span>七步法 + 录音对比，找 2–3 处差距</span></div><div class="arrow">→</div>
+    <div class="step"><b>说 5′</b><span>合上字幕复述并录音，统计语速与句中停顿</span></div><div class="arrow">→</div>
+    <div class="step"><b>存 5′</b><span>从本节挑 3–5 个语块句加入「明日复习队列」，次日以原声带读形式出现</span></div>
+  </div>
+  <div class="note">不做 Anki 卡片、不做拼写输入；「存」退化为「带音频的复习队列」，仍遵循「从材料里摘整句/搭配、不摘孤立单词」与间隔复习原则（Kim & Webb 2022；Boers et al. 2006）。</div>
+
+  <h3>3.5 反馈、评分与激励的循证边界</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>研究结论</th><th>对我们的约束</th></tr>
+    <tr><td>跟读主要改善可理解度、流利度、语调节奏；8 周后口音本身变化不大（Foote & McDonough 2017；Whitworth & Rose 2025 综合 44 项研究）</td><td>不承诺「去口音」、不做音素级评分；评分维度就是节奏/时长/停顿/起步延迟</td></tr>
+    <tr><td>ASR 语音识别反馈整体 g=0.69，对单个音效果好、<b>对重音和语调效果较弱</b>；明确指出错误、坚持数周时最好（Ngo, Chen & Lai 2024）</td><td>即使后期接 ASR 也只做「漏词/单音提示」，重音语调永远靠录音对比；ASR 结果不作为主分数</td></tr>
+    <tr><td>发音训练整体 d=0.68–0.89；朗读等受控任务进步最明显，自由说话中较难体现（Saito & Plonsky 2019）；HVPT 对发音仅 d=0.54（Sakai & Moorman 2018）</td><td>练完一个难点要在复述里「用出来」，做迁移一步；不做纯听辨游戏</td></tr>
+    <tr><td>语速（词/分钟）与句中停顿次数，是与「听起来是否流利」相关性最强的两个指标（Suzuki, Kormos & Uchihara 2021）</td><td>长期进度主指标改为这两个，而非「分数」；每 4 周重做一次基线任务</td></tr>
+    <tr><td>外语焦虑与成绩 r≈−0.36（Teimouri et al. 2019）；完美主义加重焦虑（Gregersen & Horwitz 2002）；目标是「对方能听懂」而非零错误</td><td><b>不显示精确分数、不排名、不红叉、不连续打卡惩罚</b>；徽章与建议文案中性鼓励</td></tr>
+    <tr><td>口语纠错「提示自改」d=0.83 &gt; 直接重说 0.53（Lyster & Saito 2010）；忽略小错误让对话持续（长文 7.1 提示词）</td><td>反馈只给 1–3 处最影响理解的差距，文案「再试一次：…」；小错一律忽略</td></tr>
+  </table></div>
+
+  <h3>3.6 反模式清单（来自「常见误区」章节，作为验收负面用例）</h3>
+  <div class="grid2">
+    <div class="card flat"><span class="tag t-r">禁止</span><ul>
+      <li>把英语当背景音「磨耳朵」——无研究直接支持，只算专注且基本听懂的时间（Brown, Waring & Donkaewbua 2008；Teng 2025）</li>
+      <li>中文字幕 / 双语字幕当训练——母语字幕干扰英语语音学习</li>
+      <li>材料越难越有效——认识词低于 90% 时理解很不稳定</li>
+      <li>一段材料跟读几十遍——4–5 遍后停滞，应换材料且难度交替</li>
+      <li>只靠打字/打卡不张嘴——打字练习对口语提升不显著</li>
+    </ul></div>
+    <div class="card flat"><span class="tag t-r">禁止</span><ul>
+      <li>只泛听或只精听——两者互补（Karlin & Karlin 2023 甚至精听组进步更大）</li>
+      <li>等水平够了再开口——开口本身推动学习（Swain 输出假说，Loewen & Sato 2018）</li>
+      <li>追求纯正美音/英音——练重音与节奏对「好懂」最有效</li>
+      <li>无纠错的一味鼓励——「提示自改」最有效</li>
+      <li>看剧集/电影当主线学习材料——TED/纪录片效果更大</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">04</span>五条关键洞察</h2>
+  <div class="card"><h3>① 循证结论刚好支持「电视该做的那一半」</h3>
+    <p>长文里证据最硬的四条——语音优于打字、重音节奏优于音素、英文字幕优于中文字幕、录音对比优于自动评分——全都是电视擅长的，也全都是手机 App 做得最浮夸的。我们不需要跟竞品比功能数量，只要把这几条做扎实就站得住。</p></div>
+  <div class="card"><h3>② 稳定性 &gt; 功能数量</h3>
+    <p>Parroto 4.8 分好评下最集中的差评全是链路问题：没声音、录不上、判错、崩溃。跟读是「播放与录音在同一时间轴上强耦合」的交互，任何缓冲/权限/焦点竞争都会毁掉整轮练习。原生 TV + 在线预取与降级 + 零三方依赖，正好能赢在这里；C 形态下这更是立项前必须实测的第一道关。</p></div>
+  <div class="card"><h3>③ 电视端是真空白，但不是把手机 UI 放大</h3>
+    <p>所有主流产品都是 Web/iOS/Android 手机端，没有 Leanback 原生、没有 DPAD 设计、没有 10-foot UI。电视的独特价值是<b>大屏逐词高亮字幕、客厅外放、家人一起跟读、坐下即练的仪式感</b>；劣势是打字难、私密录音尴尬、麦克风不确定。所以做减法：不做听写打字、不做社区、不做考试。</p></div>
+  <div class="card"><h3>④ 方法论本身就是产品节奏</h3>
+    <p>七步法、4–5 遍换材料、难度一易一难交替、每周 4 次每次 10 分钟坚持 8 周——这些不是「课程内容」，而是<b>状态机与排课算法</b>。把研究结论直接编码成软件行为，是这个项目最有意思的部分。</p></div>
+  <div class="card"><h3>⑤ 语料是护城河，而 YouTube 是最合适的来源</h3>
+    <p>EchoType 让用户自带素材（门槛高），Parroto 自己养 3,000+ 课库（成本高）。YouTube 官方频道有海量带人工 CC 字幕、单人讲述、语速自然的真实英语，且 TED/纪录片类恰是循证上效果最好的材料类型。网络可访问让取源不再是障碍，剩下的工程问题是<b>把视频内容变成可跟读的句子级语料</b>——见 §9.1。</p></div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="num">05</span>电视场景的特殊性（约束清单）</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>约束</th><th>具体表现</th><th>设计对策</th></tr>
+    <tr><td>10-foot UI</td><td>3 米观看距离、Sony 过扫描更大、字号/对比度要求高</td><td>7.5% 安全区、正文 ≥28sp、单行不折行、焦点 3dp 描边、避免白字落浅底</td></tr>
+    <tr><td>只有 DPAD</td><td>方向键 + OK + 返回，无触摸、无键盘</td><td>每屏焦点唯一且可见；左右切句、上下选功能、OK 确认、返回退出；<b>不设计文本输入</b></td></tr>
+    <tr><td>麦克风存疑</td><td>电视本体通常无内置麦；语音遥控器走蓝牙专属语音通道，<code>AudioSource.MIC</code> 只会路由到本机内置麦 → 录到静音</td><td><code>VOICE_RECOGNITION</code> 音源 + 运行时 <code>RECORD_AUDIO</code>/<code>BLUETOOTH_CONNECT</code>；先做实机探针；准备降级方案</td></tr>
+    <tr><td>回声与扬声器</td><td>电视外放会被麦克风重新收进去，污染录音与评分</td><td>录音阶段外放静音、播放与录音分时（七步法天然如此）、能量基线校准、评分只取包络形态</td></tr>
+    <tr><td>音频焦点</td><td>切页/按 Home/系统语音助手抢占，容易后台出声或回调错乱</td><td>沿用音频焦点申请/归还与「epoch 代次 + stop」模式</td></tr>
+    <tr><td>缓冲打断节奏</td><td>在线拉流首帧 4–5 秒缓冲、分片边界 seek 会毁掉「听→跟→录」的强耦合循环</td><td><b>C 在线形态的核心工程题</b>：取流放在句子切换前、先缓冲后播放、练习间隙预取下一句；缓冲条与取流浮层可见但不打断；视频流失败降级为仅音频流、字幕轨解析失败静默跳过该小节、连续超时保留七步进度</td></tr>
+    <tr><td>家庭共享</td><td>多人共用一台电视，进度不该互相覆盖</td><td>可选「使用者」切换，SharedPreferences 分桶；免账号但可分辨</td></tr>
+    <tr><td>性能与包体</td><td>TV 内存/CPU 有限，三方 SDK 与 WebView 拖慢首帧</td><td>零三方依赖、纯 Java + org.json，沿用手工构建链</td></tr>
+  </table></div>
+  <div class="note"><b>目标机型仍为 Sony XR-75X90L（Android TV 12 / SDK 31）</b>，沿用已积累的实机调试与过扫描经验，但不复用任何已有应用数据。</div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="num">06</span>产品定义（全新项目口径）</h2>
+  <div class="card">
+    <h3>定位</h3>
+    <p style="font-size:17px;font-weight:600;color:var(--orange-d);margin:6px 0 14px">「一句一句，跟着说」——客厅里的循证影子跟读机。</p>
+    <dl class="kv">
+      <dt>项目性质</dt><dd><b>全新独立项目</b>：新包名、新 keystore、独立在线会话缓存目录、新部署目标；仅沿用福宝 TV 的技术架构与已踩过的实机问题清单</dd>
+      <dt>语料</dt><dd><b>C · 在线直播 YouTube 流</b>：TV 端练习时直连取音视频流 + 人工 CC 英文字幕轨 → 在线解析词级时间轴 → 拆 30–90 秒小节与句子；不做离线语料包起步，练习期间持续在线取流与预取</dd>
+      <dt>目标用户</dt><dd>家里用 Sony 电视学英语的孩子与陪练家长；一次练 10 分钟，每周 ≥4 次，按 8 周计划推进</dd>
+      <dt>差异化</dt><dd>① 电视原生 10-foot UI ② 循证七步法与排课算法 ③ 免账号/无广告，在线取流但零打扰 ④ 评分克制，不制造挫败 ⑤ YouTube 真实英语原声，非 TTS 合成句</dd>
+      <dt>成功标准</dt><dd>打开到第一句原声 &lt;3 秒；连续 10 句跟读无一次缓冲/静音/误跳；孩子愿意主动再练一轮，8 周后语速与句中停顿有可测改善</dd>
+    </dl>
+  </div>
+  <div class="grid2">
+    <div class="card flat"><span class="tag t-g">做</span><h4>MVP 要做的</h4><ul>
+      <li>在线取流 + 字幕轨解析：句子级音频流 + 词级时间轴 + 人工 CC 英文字幕 + 难度/音变标注</li>
+      <li>七步法状态机 + 大屏逐词高亮 + 录音对比</li>
+      <li>无打字版一材四用：听/跟/说/存四段式，10 分钟一轮</li>
+      <li>字幕英/关两态、0.8x/1.0x 变速、难点标记、易/难交替排课、4–5 遍自动推进</li>
+      <li>在线预取下一句 / 下一小节、缓冲条与降级、音频焦点双播放器隔离、DPAD 全键盘可达</li>
+      <li>本周 4 次 / 8 周计划、语速与停顿追踪、明日复习队列</li>
+    </ul></div>
+    <div class="card flat"><span class="tag t-r">不做</span><h4>明确砍掉的</h4><ul>
+      <li>听写打字、拼写输入、聊天框（循证：打字对口语不显著）</li>
+      <li>中文字幕、双语字幕、中文翻译轨</li>
+      <li>音素级 AI 打分、精确分数、排行榜、红叉</li>
+      <li>社区、词汇对战、模考、AI 导师、自由对话</li>
+      <li>把 YouTube 官方播放器 / 网页嵌进 TV（C 形态是取流与字幕轨，不是嵌套播放器）；在线播放未经拆句的整段视频</li>
+      <li>账号体系、订阅、广告、云同步、WebView 嵌套、三方 SDK</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2><span class="num">07</span>核心体验与交互</h2>
+  <h3>页面结构与遥控器映射</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>页面</th><th>内容</th><th>按键</th></tr>
+    <tr><td>首页</td><td>继续上次 / 本周 3/4 次 · 8 周计划 / 泛听 / 精练（七步法）/ 学习记录</td><td>方向键选卡，OK 进入，返回退出</td></tr>
+    <tr><td>语料册</td><td>网格卡片：来源频道、主题、难度档、小节数、已练进度条；按易/难交替排课</td><td>方向键移动焦点，OK 进入，返回回首页</td></tr>
+    <tr><td><b>跟读页（主屏）</b></td><td>上：7 个步骤点 + 小节进度；中：大字英文字幕 + 逐词高亮；下：原声/录音两条节奏条 + 功能胶囊（重听 / 再录 / 对比 / 字幕 / 变速 / 标难点 / 下一句）</td><td><b>←→ 切句；↑↓ 在功能胶囊间移动；OK 执行/开始录音；返回暂停并回语料册</b></td></tr>
+    <tr><td>难点屏（步骤 4/6）</td><td>本节音变预标注（连读/弱读/缩略/省音/同化/闪音/h 脱落/失去爆破）+ 单词重音 ★★★ 提示；OK 标记 / 单练</td><td>上下选难点，OK 加入单练队列，返回回跟读页</td></tr>
+    <tr><td>小节小结</td><td>本节句数、原声/录音 2–3 处差距、语速与停顿、明日复习队列 3–5 个语块句</td><td>OK 继续下一小节，返回回首页</td></tr>
+    <tr><td>学习记录</td><td>今日/累计句数、时长、本周次数、8 周曲线、每 4 周一次基线对比</td><td>方向键浏览，返回回首页</td></tr>
+  </table></div>
+
+  <h3>难点标注体系（来自循证发音优先级与音变清单）</h3>
+  <div class="grid2">
+    <div class="card flat"><h4>★★★ 最高优先（影响可懂度）</h4><ul>
+      <li>单词重音放错（PHO-to-graph / pho-TO-gra-phy；REC-ord / re-CORD）</li>
+      <li>一字一顿、功能词不弱读（to / the / of / and / can 的 /ə/）</li>
+      <li>词尾辅音加元音或吞辅音串（good-uh / desks→desk / su-treet）</li>
+    </ul><p class="small">依据：Deterding 2006；Hansen 2001；Zhang, Nissen & Francis 2008；Suzukida & Saito 2021；Hahn 2004</p></div>
+    <div class="card flat"><h4>★★ 次要 / ★ 最后</h4><ul>
+      <li>长短元音、/v/–/w/、/n/–/l/、前后鼻音、/h/ 过重、语调平</li>
+      <li>/θ ð/ 放最后（国际交流中功能负荷低，Jenkins 2002）</li>
+      <li>音变笔记 8 类由语料管线自动预标注，用户只需 OK 确认「我没听出来」</li>
+    </ul><p class="small">依据：Saito 2021；Suzukida & Saito 2021；Zhang & Levis 2021；Brown & Hilferty 1986</p></div>
+  </div>
+
+  <div class="warn"><b>按键冲突与异步回调（来自 1.3.8 实机教训，必须写进新项目）：</b>全局拦截 <code>DPAD_LEFT/RIGHT</code> 切句会抢走底部导航胶囊的焦点移动 → 只在字幕/选项区拦截，焦点落在导航区时交回框架（<code>focusOnNav()</code>）。录音是异步链路，切页/重置要用 epoch 代次 + 显式 <code>stopAll()</code>，防止延迟回调在退出后误跳。另外「音频播完再跳下一步」要等真实播放结束（onCompletion / onError / onPrepared+duration 兜底），不能用固定 1.2 秒定时器。</div>
+
+  <h3>视觉方向</h3>
+  <p>米色纸感底、深墨字、暖橙焦点渐变、绿色/红色的克制点缀；跟读页把「逐词高亮」做成橙底白字 + 轻微放大，保证 3 米外看得清。大字字幕最多两行，超出自动缩字号而不是折三行；顶部 7 个步骤点用空心/实心橙点表示进度，不写文字说明。<b>原型另提供「沉浸」深底皮肤</b>（在线流媒体场景，青色用于在线状态、紫色用于录音），两套可切换，请确认最终取哪套。</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2><span class="num">08</span>全新项目边界：只复用架构与踩过的坑</h2>
+  <p class="lead">按你的口径：不使用任何现有资源（课程数据、媒体、站点、品牌、仓库），只把技术架构与之前实机踩过的问题清单带过来。边界如下。</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>复用（技术架构）</th><th>复用（踩过的坑 / 问题清单）</th><th>明确不复用</th></tr>
+    <tr><td>Leanback Manifest：<code>CATEGORY_LEANBACK_LAUNCHER</code>、<code>touchscreen required=false</code>、横屏锁定</td><td><code>wrap_content</code> 父容器内放 <code>MATCH_PARENT</code> 子视图会撑满卡片（胶囊/进度条/首页绿条/题干绿条）→ 用 <code>lpWrap</code> / <code>LayerDrawable</code> / 短装饰条</td><td>包名 <code>com.fubao.grammar</code>、现有 keystore 与签名</td></tr>
+    <tr><td>单 Activity 原生 Java + <code>org.json</code>，零三方依赖，不嵌 WebView</td><td>Sony 过扫描更大 → 7.5% 安全区、小卡片与紧凑间距、标题 <code>setSingleLine</code></td><td>Cloudflare Pages 项目 <code>fubao-grammar</code> 与线上域名</td></tr>
+    <tr><td>手工链 <code>aapt2 → javac → d8 → zipalign → apksigner</code> + 自签名 keystore（新 key）</td><td>焦点行浅橙渐变 + 白字对比度不足；已作答/已完成态白字落浅底 → 深橙焦点 + 3dp 橙描边、文字保持深色</td><td><code>courses.json</code> / 798 句 / 54 套试卷 / 1596 反馈音 / 24 HLS 视频</td></tr>
+    <tr><td>DPAD 焦点体系：<code>GradientDrawable</code> / <code>StateListDrawable</code> / <code>LayerDrawable</code>、GridView 卡片</td><td>底部导航区左右键被切题劫持 → <code>focusOnNav()</code> 判定，导航区交回框架</td><td>福宝品牌、图标、横幅、花瓣视觉元素</td></tr>
+    <tr><td><code>SharedPreferences</code> 进度 + 30 秒落盘 + 按段墙钟归档 + 单段 30 分钟封顶计时</td><td>异步音频回调在重置/切页后误触发 → <code>epoch</code> 代次 + 显式 <code>stop</code></td><td>现有私有 GitHub 仓库 fubao-grammar 及其目录结构</td></tr>
+    <tr><td>音频焦点申请/归还（<code>AudioFocusRequest</code> API 26+、<code>USAGE_MEDIA</code>、<code>TRANSIENT_MAY_DUCK</code>）</td><td>反馈音网络 <code>setDataSource</code> 缓冲 4–5 秒 → 本地预取 + tmp/rename；固定 1.2 秒跳题 → 等真实播放完成</td><td>原有网页版、登录页、账号口令、部署脚本</td></tr>
+    <tr><td>本地预取、首帧超时 20s + 网络诊断、HLS <code>EXTINF</code> 分片边界 seek、Range 行为教训</td><td>CDN 不返回 <code>accept-ranges</code>；Pages 整站部署会覆盖媒体 → 部署前目录保护检查；MP4 渐进式 seek 不可靠</td><td>已积累的学习进度、答题记录、完成度数据</td></tr>
+    <tr><td>ADB 实机流程（网络调试授权、<code>uiautomator dump</code> / <code>screencap</code> / <code>logcat</code>）、同签名覆盖安装原则</td><td>Manifest 版本未同步导致 badging 仍是旧版本；图标白点/接缝；待机后计时虚增</td><td>任何需要原账号/token 的抓取链路</td></tr>
+  </table></div>
+  <div class="good"><b>结论：</b>新项目从空白仓库起步，<code>com.fubao.shadow</code>（或另定包名）、独立 keystore、独立在线会话缓存目录、独立部署目标；把上表右两列当作「架构模板 + checklist」带入，而不是复制代码里的业务数据与品牌。</div>
+  <div class="warn"><b>合规提醒：</b>YouTube 内容仅在家庭内部学习使用，在线取流不上传公开站点、缓存片段不随 APK 分发给外部、不二次发布；产品内也不提供「分享/导出原视频」功能。C 形态还需自行确认直链 / API 与平台 ToS 的边界。</div>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2><span class="num">09</span>技术方案</h2>
+
+  <h3>9.1 YouTube 语料生产链（网络假设可访问）</h3>
+  <div class="note"><b>前提更新：</b>按你的口径，YouTube 视为可访问，不再考虑网络可达性限制（含循证长文 6.5 节的「大陆实测不可打开」记录）。取源、抓字幕、下载音视频都可以在生产端或电视端直连完成。下面的取舍只由「跟读链路稳定性 + 句子级时间轴 + 内容使用边界」决定，与网络无关。</div>
+  <div class="flow">
+    <div class="step"><b>① 选源</b><span>优先 TED / TED-Ed、纪录片、教育类官方频道、单人讲述或两人对话；避开影视剪辑与歌曲</span></div><div class="arrow">→</div>
+    <div class="step"><b>② 取字幕</b><span>优先人工 CC 英文字幕（<code>yt-dlp --write-subs</code>），自动 ASR 字幕必须校对；<b>不取中文轨</b></span></div><div class="arrow">→</div>
+    <div class="step"><b>③ 切片</b><span>按字幕标点切 30–90 秒「小节」，再拆句；ffmpeg 导出句子级音频（&lt;100KB/句）</span></div><div class="arrow">→</div>
+    <div class="step"><b>④ 标注</b><span>词级时间轴、词频估难度/生词率、音变 8 类预标注、重音 ★ 优先级、语速 wpm</span></div><div class="arrow">→</div>
+    <div class="step"><b>⑤ 交付</b><span>TV 端在线拉当前句音视频流、解析字幕轨得到句子清单与词级时间轴，并预取下一句 / 下一小节</span></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <tr><th>设计点</th><th>依据 / 对策</th></tr>
+    <tr><td>为什么在线也要拆到句子级</td><td>跟读要 1–3 分钟片段、30 秒更优、逐句循环、词级时间轴；HLS/MP4 的 <code>seekTo</code> 在 Sony NuPlayer 上精度只到分片边界且厂商可能静默忽略（1.3.8 已记录）。所以在线拉流只服务「当前句」，切句靠重新取流 + 预取，不靠对整段视频 seek</td></tr>
+    <tr><td>为什么不用视频画面</td><td>循证上「看英文字幕视频」有效，但电视跟读主屏需要大字字幕与逐词高亮；来源缩略图做封面，音视频流以音频为主，避免视频解码与音频焦点竞争；视频流失败即降级为仅音频流</td></tr>
+    <tr><td>在线状态与缓冲</td><td>顶部常驻「在线 · 人工 CC · 已缓冲 N 句」状态；切句先显示 6px 缓冲条与取流浮层再播放；练习间隙后台预取下一小节；<b>不做整站覆盖式部署</b>（Pages 教训）</td></tr>
+    <tr><td>字幕校对</td><td>YouTube 自动字幕有时间轴但错词多，用于逐词高亮会误导；人工 CC 优先，自动字幕需过一遍校对（规则脚本 + 人工抽查），未校对的小节在语料册标「待校对」且不进跟读池</td></tr>
+    <tr><td>难度与排课</td><td>用词频估每 100 词生词数：≤2–3 进跟读池、90–95% 覆盖进泛听池、&lt;70% 暂缓；易/难交替；单句 4–5 遍自动推进</td></tr>
+  </table></div>
+
+  <h4>9.1b 交付形态拍板：只做 C 在线流</h4>
+  <div class="tbl-wrap"><table>
+    <tr><th>形态</th><th>做法</th><th>本版结论</th></tr>
+    <tr><td>A · 离线语料包</td><td>生产端全量处理成句子级语料包，落 TV 本地，练习期间零网络请求</td><td><span class="tag t-n">不采用</span> 仅作为 C 形态连续缓冲超时时的临时回退思路，不建包、不推包、不作为起步路径</td></tr>
+    <tr><td>B · 离线包 + 在线增量</td><td>小结页后台比对版本拉差量包，失败退回 A</td><td><span class="tag t-n">不采用</span> 与 C 的在线取流链路重复</td></tr>
+    <tr><td><b>C · 在线直播 YouTube 流</b><br><span class="tag t-o">本版唯一形态</span></td><td>TV 端练习时直连 YouTube 取音视频流 + 人工 CC 字幕轨，在线解析词级时间轴，逐句拉流与预取</td><td>把「用 YouTube」从「用它的内容」推进到「用它在线供流」；七步法、字幕两态、逐词高亮、评分克制等循证规则全部保留，网络等待用缓冲 / 预取 / 降级消化</td></tr>
+  </table></div>
+  <div class="warn"><b>C 形态必须正面处理的五件事：</b>① 直链 / API 与平台 ToS 边界，仅家庭内部学习使用、不上传公开站点；② Android TV 已有官方 App，第三方播流涉及签名与解码，P0 探针要验；③ 首帧缓冲与分片边界 seek（1.3.8 教训）→ 句子级重新取流而非整段 seek；④ 在线状态、缓冲条、预取进度要可见但不打断练习；⑤ 「音频播完再跳下一步」与在线取流节拍不能互相抢，用 epoch 代次串联。原型把这五件事分别落到了状态胶囊、缓冲条 / 浮层、降级设置页与按键映射里。</div>
+
+  <h4>在线会话描述（替代 corpus.json 的会话态记录）</h4>
+  <pre>{
+  "sessionEpoch": 17,
+  "source": { "channel": "TED", "videoId": "...", "licenseNote": "家庭内部学习使用",
+              "captionTrack": "human-cc", "ccVerified": true },
+  "section": { "id": "sec003", "level": "B1", "wpm": 152,
+               "difficulty": "easy", "nextDifficulty": "hard", "durationMs": 62000 },
+  "stream": { "mode": "online", "format": "audio-only-fallback",
+              "bufferedSentences": 3, "prefetch": "next-sentence", "latencyMs": 320 },
+  "step": { "index": 0, "total": 7, "name": "盲听 1 遍", "repeat": 0 },
+  "sentences": [
+    {
+      "id": "s000123", "index": 3,
+      "text": "It turns out that the way we speak changes how we think.",
+      "streamRangeMs": [12400, 16600], "durationMs": 3400,
+      "words": [ {"w":"It","t":0}, {"w":"turns","t":120}, {"w":"out","t":330} ],
+      "soundChanges": [ {"type":"linking","from":"turns out","hint":"tur-nout"} ],
+      "stress": [ {"w":"TURNS","star":3} ],
+      "chunks": ["It turns out that...", "the way we..."]
+    }
+  ]
+}</pre>
+
+  <h3>9.2 麦克风方案（立项前必须先验证）</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>方案</th><th>做法</th><th>优点</th><th>风险 / 成本</th></tr>
+    <tr><td><b>A · 遥控器语音麦</b><br><span class="tag t-g">首选尝试</span></td><td><code>AudioSource.VOICE_RECOGNITION</code> + 运行时 <code>RECORD_AUDIO</code>（API 31 还需 <code>BLUETOOTH_CONNECT</code>），系统自动路由到当前激活的语音输入设备，并带回声消除/降噪</td><td>零外设、遥控器现成、体验最自然</td><td>Sony 语音遥控器的蓝牙通道是否被第三方 App 拿到取决于厂商 Audio HAL 实现；<b>必须实机探针确认</b>，可能录到静音</td></tr>
+    <tr><td>B · USB / 蓝牙耳麦</td><td>TV USB 口接麦克风或蓝牙耳机，走标准 MIC / VOICE_RECOGNITION</td><td>音质最好、回声隔离、稳定性高</td><td>要买外设、每次练习要戴/接，家庭场景不够「随手」</td></tr>
+    <tr><td>C · 手机当麦克风</td><td>TV 起一个局域网 HTTP 服务，手机浏览器打开页面录音并上传 wav；TV 负责播放与展示</td><td>人人有手机、无额外硬件、可用 Web Speech API 顺带拿转写</td><td>多一步「掏手机」，破坏遥控器单手闭环；需处理同网段发现与配对</td></tr>
+    <tr><td>D · 无麦降级</td><td>不录音，只做「听 → 心里跟 → 按 OK 打节奏」：按 OK 的时机与原声节奏比对，给节奏分</td><td>100% 可用、零权限、零隐私顾虑</td><td>不是真跟读，天花板低；但可作 A 失败时的保底版本，保证产品不烂尾</td></tr>
+  </table></div>
+  <div class="warn"><b>探针任务（半天，先于任何开发）：</b>写最小 APK，Manifest 声明 <code>RECORD_AUDIO</code> + <code>BLUETOOTH_CONNECT</code>，用 <code>VOICE_RECOGNITION</code> 录 3 秒算 RMS 能量，ADB 装到 Sony 上分别按「遥控器语音键 / 不按键」各测一次。<b>有波形 → 走 A；静音 → 走 B 或 C；都不行 → 按 D 定义 v0.1 范围。</b>这一步决定产品形态，不能靠猜。</div>
+
+  <h3>9.3 评分分级（有文献支撑了）</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>级别</th><th>算法</th><th>循证依据</th><th>何时上</th></tr>
+    <tr><td><b>L0 节奏相似度</b></td><td>原声与录音各算短时能量包络 → 归一化 → DTW/相关对齐，输出「节奏 / 重音 / 时长 / 起步延迟」三枚徽章，不显示百分分数</td><td>跟读主要改善语调节奏；重音节奏优先于音素；语速与句中停顿是与流利度相关最强的指标</td><td>v0.1 就上</td></tr>
+    <tr><td>L1 词级提示</td><td>可选云端/本地 STT 做漏词与错词<b>提示</b>（不是分数），配合「再试一次：」文案</td><td>ASR 反馈 g=0.69，对单音有效、对重音语调较弱；明确指出错误、坚持数周时最好</td><td>v1.5，且必须做成「可选增强」、网络不可用自动退回 L0</td></tr>
+    <tr><td>L2 音素级评测</td><td>接第三方发音评测 API（SpeechSuper 类），拿音素/IPA 错漏多、重音、连读</td><td>与「音素证据最弱、/θ ð/ 放最后、HVPT 对发音仅 d=0.54」相冲突</td><td><b>不建议上</b></td></tr>
+  </table></div>
+  <div class="good"><b>评分克制三条规则：</b>① 不显示「87 分」，只给三档徽章 + 一句具体建议（「起步慢了半拍」「中间停顿偏长」）；② 判分阈值宽松，宁可漏判不可错判（Parroto「读很大声仍判错」是最大差评源）；③ 录音链路异常时静默降级为「只听不评」，绝不弹错误打断练习。</div>
+
+  <h3>9.4 播放与状态管理（架构复用清单落地）</h3>
+  <ul>
+    <li><b>在线预取：</b>进入跟读页先解析人工 CC 字幕轨得到句子清单与词级时间轴，取当前句流并预取下一句 / 下一小节；切句「先缓冲、后播放」，缓冲条与取流浮层可见但不阻塞焦点；视频流失败降级为仅音频流，可用 tmp + rename 缓存已取流片段加速重听。</li>
+    <li><b>双播放器隔离：</b>原声 <code>MediaPlayer</code> 与录音回放各自实例；录音阶段 <code>abandonAudioFocus()</code> 并静音外放，回放阶段重新申请，避免自己录到自己。</li>
+    <li><b>epoch 代次：</b><code>sessionEpoch</code> 自增于切句/重置/退出，所有异步回调先校验代次；<code>stopAll()</code> 显式释放录音与播放器；「等音频播完再进下一步」用 <code>onCompletion/onError/onPrepared+duration</code> 一次性回调，不用固定定时器。</li>
+    <li><b>焦点唯一：</b><code>GradientDrawable</code> + <code>StateListDrawable</code> + 3dp 橙描边；导航区不拦截左右键；避免 <code>MATCH_PARENT</code> 子视图撑满 <code>wrap_content</code> 父容器。</li>
+    <li><b>计时：</b>按段墙钟归档 + 30 秒落盘 + 单段 30 分钟封顶；新增「跟读句数 / 录音轮次 / 本周次数」维度；只累计专注且基本听懂的时间，磨耳朵不计。</li>
+    <li><b>构建：</b>新包名、独立 keystore，同签名覆盖安装原则照旧；Manifest 版本与 badging 同步检查。</li>
+  </ul>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2><span class="num">10</span>版本路线与验收标准</h2>
+  <div class="road">
+    <div class="item"><h4>P0 · 可行性验证 <span class="tag t-r">开关项</span></h4><span class="small">产出：麦克风探针 APK + 有麦/无麦结论；<b>C 在线链路 20 句试做样例</b>（直连取流、人工 CC 字幕轨校对、在线解析词级时间轴、缓冲与降级实测）；交互原型 <code>产品原型_C在线.html</code></span>
+      <p style="margin:0">验收：实机能录到非静音波形并回放清晰；在线取流首帧延迟与逐词高亮时间轴误差可接受、连续切句不出现静音或误跳、3 米外字幕可读。</p></div>
+    <div class="item"><h4>v0.1 · 单句闭环 <span class="tag t-o">MVP</span></h4><span class="small">在线取流与字幕轨解析（首批 3–5 个频道 / 200–300 句）+ 首页/在线语料册/跟读页 + 七步法状态机 + L0 评分 + 预取与缓冲降级 + 基础进度</span>
+      <p style="margin:0">验收：<b>打开到首句原声 &lt;3 秒（含在线缓冲）；连续 10 句无静音/无误跳且缓冲不打断节拍；遥控器单手能走完七步；字幕只有英/关两态；按 Home 再回来录音与播放状态正确。</b></p></div>
+    <div class="item"><h4>v1.0 · 循证完整闭环</h4><span class="small">无打字版一材四用（听/跟/说/存）、本周 4 次与 8 周计划、易/难交替排课、4–5 遍自动推进（v0.7 已支持每步自定义遍数）、难点屏与音变标注、明日复习队列、语速/句中停顿追踪、使用者切换、<b>字幕选词查词（内置 Anki 词库：词根词缀 / 相似词 / 记忆法 / 生词本）</b>、<b>AI 解析（单词 / 整句，可关）</b></span>
+      <p style="margin:0">验收：一次 ≈10 分钟练习有自然收尾点；次日自动回到上次位置并先过复习队列；每 4 周能产出一次基线对比。</p></div>
+    <div class="item"><h4>v1.5 · 反馈增强（可选）</h4><span class="small">L1 词级提示、限时复述 4/3/2、原声/录音波形并排、月度听力难度校准、可选手机第二屏麦克风</span>
+      <p style="margin:0">验收：网络不可用时自动退回 L0 不报错；词级提示误判低于用户可感知阈值；同一话题练完 3 遍自动换题。</p></div>
+    <div class="item"><h4>v2.0 · 再看要不要</h4><span class="small">更多频道与口音、家长报告、网页版预览稿</span>
+      <p style="margin:0">前提：v1.0 实际被使用了两周以上且确有需求再开，避免 Parroto 式功能堆叠。</p></div>
+  </div>
+  <div class="note"><b>顺序原则：</b>UI 阶段仍按你习惯的方式处理——<b>先出 HTML 预览稿确认样式与交互，再动手写原生代码</b>（本轮已交付 <code>产品原型_C在线.html</code>）。但在写原生代码之前，仍要先用 P0 探针验掉「麦克风」与「在线取流 + 人工 CC 字幕轨解析」两件开关项，反过来做会在最贵的地方返工。</div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2><span class="num">11</span>指标、风险与坑位清单</h2>
+  <div class="grid2">
+    <div class="card flat"><h4>衡量是否做对了（循证指标优先）</h4><ul>
+      <li>首句播放延迟（目标 &lt;3s）</li>
+      <li><b>语速（词/分钟）与句中停顿次数</b>，每 4 周对比基线（Suzuki et al. 2021）</li>
+      <li>本周跟读次数（目标 ≥4）、每次 ≥10 分钟、8 周完成度</li>
+      <li>同一句平均重复轮次（应落在 3–5 轮，不超 5）</li>
+      <li>每月听力校准：同档 3 期新材料，不看字幕能懂多少</li>
+      <li>录音失败率、静音率、缓冲中断率（必须趋近 0）</li>
+    </ul></div>
+    <div class="card flat"><h4>风险登记表</h4><ul>
+      <li><span class="tag t-r">高</span> 遥控器麦克风录到静音 → P0 探针 + A/B/C/D 降级</li>
+      <li><span class="tag t-o">中</span> YouTube 自动字幕错词多、时间轴不齐 → 人工 CC 优先 + 校对，自动轨只作兜底</li>
+      <li><span class="tag t-r">高</span> C 在线形态首帧缓冲 / 分片边界 seek 打断跟读节拍 → 切句前先缓冲、句子级重新取流、预取下一句、三级降级</li>
+      <li><span class="tag t-r">高</span> 直链 / API 与平台 ToS 边界、第三方播流签名与解码 → P0 探针实测，仅家庭内部学习使用、不上传公开站点</li>
+      <li><span class="tag t-o">中</span> 电视外放回声污染评分 → 录音阶段静音 + 包络形态而非绝对音量</li>
+      <li><span class="tag t-o">中</span> 在线会话状态（缓冲了哪几句、七步走到哪）在切页 / 待机后丢失 → epoch 代次 + 会话态落盘，回来先恢复再取流</li>
+      <li><span class="tag t-o">中</span> DPAD 左右键与导航胶囊冲突 → <code>focusOnNav()</code> 判定</li>
+      <li><span class="tag t-o">中</span> 版权与分发边界 → 仅家庭内部、不上传公开站点、不随 APK 外发</li>
+      <li><span class="tag t-b">低</span> 待机后计时虚增 / 异步回调跨页误触发 → epoch 代次 + 墙钟归档</li>
+      <li><span class="tag t-b">低</span> 签名不一致导致进度丢失、Manifest 版本未同步 → 独立 keystore + badging 检查</li>
+    </ul></div>
+  </div>
+  <div class="warn"><b>从竞品差评与循证误区里抄下来的验收用例：</b>影子跟读里有没有声音；允许麦克风后能否录音；大声读会不会被判错；录音回放是否完整（不是半句）；连续练 2–3 天后再进会不会一直加载；重置/切页后有没有延迟回调乱跳；有没有出现中文字幕；同一句能否被死磕到 20 遍；有没有把「背景音磨耳朵」计入学习时长。</div>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2><span class="num">12</span>已定与待拍板</h2>
+  <div class="good" style="margin-bottom:14px"><b>本轮已拍板：</b>语料交付形态 = <b>C · 在线直播 YouTube 流</b>（不做 A 离线包、不做 B 在线增量起步）；并已按此口径产出 <code>产品原型_C在线.html</code> 交互原型。<br>
+    <b>原型 v0.5 四项优化：</b>① 抓取 <code>parroto.app/topics</code> 得 <b>116 门推荐课 / 25 主题 / A1–C1</b> 作为系统默认语料（<code>tools/fetch_parroto_defaults.py</code> → <code>data/parroto_defaults.json</code>，三维筛选内嵌进原型）；② 跟读主屏画出②视频画面区与③英文字幕/逐词高亮区，提供上下式 / 画中画两套布局与 <code>L</code> 键五区标注；③ 新增「视频分段 / 小节地图」页，回答 5 / 10 / 20 分钟视频按 30–90 秒小节、一次 2–3 节 ≈10 分钟怎么练；④ 设置页新增 API Key 配置浮层（YouTube Data API v3 必填、STT/LLM 可选、仅存本机、未配置明确提示取流不可用）。<br>
+    <b>原型 v0.7 迭代（本轮已完成）：</b>① 选词查词与单词卡（词根词缀 / 相似·同根词 / 记忆法 / 原句音变）；② 内置开源 Anki 词库（721 词条 / 819 词形）与第 11 页生词本；③ AI 解析（单词 6 段 / 整句 5 段，本地模板 + 可查看 LLM 提示词）；④ 自定义每步复读次数（默认 1/2/1/3 = 7 遍，<code>T</code> 键；详见 §14）。</div>
+  <div class="decision">
+    <div class="d"><b>① 麦克风路线</b>：先做 P0 探针 APK 装到 Sony 实测（推荐），还是直接按「手机当麦克风」或「无麦节奏版」定形态？这决定后面所有设计。</div>
+    <div class="d"><b>② YouTube 语料口径</b>：首批选哪些频道（建议 TED / TED-Ed + 纪录片 + 1–2 个教育类频道，避开影视剪辑与歌曲）、先做多少句（建议 200–300 句 / 3–5 个频道）、英音还是美音为主？在线形态下还要确认人工 CC 轨的校对流程。</div>
+    <div class="d"><b>③ 在线链路边界</b>：直连取流用哪种实现（官方 API / 直链解析 / 本地代理）、是否需要为「视频流→仅音频流」降级准备单独取流路径、以及缓冲超时阈值（原型按 320ms 正常 / 1.6s 弱网演示）。P0 探针要一并验。</div>
+    <div class="d"><b>④ 品牌与仓库</b>：全新项目，包名/应用名/图标是否完全另起一套（推荐），还是保留「福宝」家族视觉但换包名与数据？原型默认「沉浸」深底皮肤，规划稿 §7 提案为米色纸感，双皮肤可切换，请确认最终取哪套。</div>
+    <div class="d"><b>⑤ 跟读模式</b>：确认默认走完整七步法（系统自动推进、仅需 OK 与 ←→），并保留「快练 3 步」？以及确认不做听写打字、不做中文字幕、不上音素级 AI 打分。</div>
+    <div class="d"><b>⑥ 交付顺序</b>：原型已先行交付，接下来按「P0 麦克风探针 + C 在线链路 20 句试做样例 → 原生开发 → ADB 实机迭代」推进？确认后我先出探针与在线试听/试看样例。</div>
+  </div>
+  <div class="good"><b>我的建议组合：</b>① 先探针 ② TED/TED-Ed + 纪录片起步、200–300 句、美音为主 ③ 在线链路边界在 P0 一并实测 ④ 全新品牌 + 原型「沉浸」皮肤 ⑤ 默认七步法 + 快练 3 步 ⑥ 按上述顺序。C 形态下不确定性收敛成三件：<b>麦克风能力</b>、<b>在线取流与首帧缓冲</b>、<b>人工 CC 字幕校对质量</b>，都在 P0 一次验掉，且完全不碰现有项目的任何资源。</div>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2><span class="num">13</span>真实语料接入与电视端操作优化 <span class="tag t-o">v0.6 新增</span></h2>
+  <p>v0.6 的目标只有两个：<b>把演示数据全部换成本地可复现的真实 YouTube 语料</b>；<b>把整条学习动线按「只有方向键 + OK + 返回 + 语音键」的遥控器重排</b>。两项都已落进 <code>产品原型_C在线.html</code>，语料与脚本一并交付。</p>
+
+  <h3>13.1 真实语料：10 个视频、1,366 句、228 节、117 分钟</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>视频（YouTube ID）</th><th>频道</th><th>时长</th><th>句 / 节</th><th>wpm</th><th>分级</th><th>主题</th></tr></thead>
+    <tbody>
+      <tr><td>Do schools kill creativity?（iG9CE55wbtY）</td><td>TED</td><td>20:03</td><td>285 / 47</td><td>163</td><td>B1</td><td>教育学习</td></tr>
+      <tr><td>What Makes a Good Life?（8KkKuTCFvzI）</td><td>TED</td><td>12:47</td><td>125 / 22</td><td>137</td><td>B1</td><td>幸福与关系</td></tr>
+      <tr><td>The first 20 hours（5MgBikgcWnY）</td><td>TEDx Talks</td><td>19:27</td><td>228 / 38</td><td>140</td><td>B1</td><td>教育学习</td></tr>
+      <tr><td>Grit（H14bBuluwB8）</td><td>TED</td><td>6:13</td><td>66 / 11</td><td>148</td><td>B1</td><td>教育学习</td></tr>
+      <tr><td>The power of introverts（c0KYU2j0TM4）</td><td>TED</td><td>19:04</td><td>223 / 37</td><td>175</td><td>B2</td><td>性格与情绪</td></tr>
+      <tr><td>The Power of Vulnerability（iCvmsMzlF7o）</td><td>TED</td><td>20:50</td><td>259 / 43</td><td>152</td><td>B1</td><td>性格与情绪</td></tr>
+      <tr><td>The benefits of a bilingual brain（MMmOLN5zBLY）</td><td>TED-Ed</td><td>5:04</td><td>46 / 8</td><td>154</td><td>B2</td><td>大脑与语言</td></tr>
+      <tr><td>How stress affects your brain（WuyPuH9ojCE）</td><td>TED-Ed</td><td>4:16</td><td>41 / 7</td><td>146</td><td>B2</td><td>大脑与语言</td></tr>
+      <tr><td>What percentage of your brain do you use?（5NubJ2ThK_U）</td><td>TED-Ed</td><td>5:15</td><td>57 / 9</td><td>162</td><td>B1</td><td>大脑与语言</td></tr>
+      <tr><td>The left brain vs. right brain myth（ZMSbDwpIyF4）</td><td>TED-Ed</td><td>4:11</td><td>36 / 6</td><td>146</td><td>B2</td><td>大脑与语言</td></tr>
+    </tbody>
+  </table></div>
+  <div class="good"><b>抓取与对齐链路（可复现）：</b><code>tools/fetch_youtube_corpus.py</code> 调 <code>yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "en,en-US,en-orig" --sub-format json3 --write-info-json</code>，产出 <code>data/youtube_corpus.json</code>（约 181 KB，含 <code>&lt;id&gt;.en.json3</code> / <code>&lt;id&gt;.en-orig.json3</code> 缓存目录）。</div>
+  <ul>
+    <li><b>文本来源 = 人工 CC</b>（<code>en.json3</code>）：按事件与标点切句，过滤字幕组 credits、方括号音效与 CJK 事件；超过 22 词的长句按逗号/分号再拆成跟读单元，时间按字符比例分摊。单句平均 13.3 词、最长 31 词。</li>
+    <li><b>词级时间 = 自动字幕 ASR</b>（<code>en-orig.json3</code> 的 <code>segs[].tOffsetMs</code>）：规范化词序列后用「编辑距离 ≤1 或前缀匹配」贪心对齐，句首尾锚点线性插值，未匹配词单调化并夹紧到 <code>dur−60ms</code>。</li>
+    <li><b>小节切分</b>：每节 4–6 句或 ≥45 秒即切、满 90 秒必切；末节 &lt;15 秒或 &lt;3 句并入前一节。20 分钟 TED 演讲 → 37–47 节，每节 25–35 秒，一次练 1–2 节 ≈10 分钟；4–6 分钟 TED-Ed → 6–9 节。</li>
+    <li><b>难度与音变</b>：按每节 wpm、长词占比（≥8 字母）、平均句长启发式估算 A2–C1（本轮实际只出 B1×6 / B2×4，首页「A2 起步」筛选保留但无命中时给出解释提示）；连读 / 弱读 / 缩略 / 同化 / 失去爆破 / h 脱落 / 闪音从真实 <code>text+words</code> 自动检出，每节限量 5–14 处供「难点屏」与「对比页」使用。</li>
+    <li><b>边界声明</b>：字幕、词时间轴只用于家庭内部学习，不二次发布、不随 APK 分发；未配置 YouTube API Key 时使用本地抓取的精选语料预览（10 个真实视频），配置后走在线 <code>videos.list</code> 检索与在线取流。</li>
+  </ul>
+
+  <h3>13.2 原型里真实数据替代了哪些演示数据</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>位置</th><th>v0.5（演示）</th><th>v0.6（真实）</th></tr></thead>
+    <tbody>
+      <tr><td>首页「继续上次」</td><td>占位标题与小节</td><td>真实视频《Do schools kill creativity?》· 小节 2（0:58–1:19）· 第 3 步「同步朗读」· 第 3/6 句 · 176 wpm</td></tr>
+      <tr><td>在线语料册</td><td>Parroto 116 门课卡（无视频 ID，不可播）</td><td>10 个真实视频卡（真实缩略图、时长、播放量、分级、wpm、节数）· OK 直接开练；Parroto 116 门保留为「推荐候选 / 待配 Key」可筛选来源</td></tr>
+      <tr><td>视频分段 / 小节地图</td><td>固定示例分节</td><td>每视频真实 6–47 节（时间、句数、wpm、难度档），易 / 难相邻交替并保留原节序号</td></tr>
+      <tr><td>句子清单与跟读页</td><td>手写 6 句</td><td>真实句子 + 词级时间轴、逐词高亮、7–14 处自动检出的音变难点</td></tr>
+      <tr><td>小结页语块</td><td>手写 5 条</td><td>从本节真实句子抽取的语块（<code>just the variety of it</code>、<code>going to</code>、<code>I have an interest in</code> …），OK 直接加入复习队列</td></tr>
+      <tr><td>学习记录</td><td>示意数字</td><td>1,366 句 / 1h 57m / 228 节真实总量 + 七步法完成记录</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>13.3 电视遥控器操作优化（v0.6 改动清单）</h3>
+  <ul>
+    <li><b>1 次 OK 回到上次位置</b>：每次进入首页默认焦点落在「继续上次」大卡，按 OK 直接回到上次的视频 / 小节 / 句子 / 步骤；离开时自动记住（对应原生端 <code>last-learn</code> 持久化）。</li>
+    <li><b>字幕区即主控台，减少焦点移动</b>：跟读页初始焦点落在字幕区。<code>OK</code> = 播放 / 暂停（自动步骤或录音时 = 进入难点 / 开始录音），<code>← →</code> = 上一句 / 下一句，<code>↓</code> = 跳到底部胶囊，再按 <code>↓ / ↑</code> 在胶囊与字幕间往返。全程不抢焦点。</li>
+    <li><b>胶囊从 7 键减到 6 键，「播放 / 暂停」升为主操作</b>（橙色大键，随状态显示 暂停 / 播放 / 开始录音 / 停止录音）；其余：重听、字幕英 / 关、倍速 1.0x / 0.8x、开始录音、下一句 →。字幕区与胶囊做同一动作，两个入口互不冲突。</li>
+    <li><b>列表即入口</b>：在线语料册卡片按 OK 直接进入该视频的小节地图；跟读页「下一句 →」在句末自动接下一节；返回键沿「跟读 → 句子清单 → 小节地图 → 语料册」逐级回退，符合电视用户的空间记忆。</li>
+    <li><b>七步法自动推进</b>：第 1 / 2 / 3 / 5 步按材料长度自动运行（4–5 遍后触发推进），第 4 步（弄懂原文）与第 6 步（单练难点）需 OK 确认，第 7 步录音对比后自动进小结页，小结页主按钮「继续下一节」按 OK 直接开练下一节（下一节已预取）。</li>
+    <li><b>大字与远距可读</b>：字幕自适应字号（单行最长句 ~52 字符仍保持约 29px，短句最大 62px）；提供「上下式 / 画中画」两套布局，布局 B 把步骤条、标注提示、句信息压成一行，让出纵向空间给视频 + 字幕。</li>
+    <li><b>免遥控器打字</b>：API Key 配置改为「手机扫码配对」（电视只显示二维码 / 6 位配对码，Key 由手机端粘贴后加密推送），浮层内保留 TV 端保存 / 测试连接 / 清除 / 联网诊断，未配置时明确标「未配置」并在标题栏常驻提示。</li>
+    <li><b>全链路可诊断</b>：顶栏常驻「状态：在线 / 弱网 / 降级 + 已缓冲句数」，设置页给每条真机风险（取流、字幕轨、缓冲、降级、麦克风、变速、音频焦点）配一句话结论；键盘 <code>W</code> 一键切弱网模拟 1.6 s 延迟与第二次超时降级。</li>
+  </ul>
+
+  <h3>13.4 下一步（按 §12 建议组合推进）</h3>
+  <div class="warn"><b>P0 麦克风探针 APK</b>：全新包名 <code>com.fubao.shadow</code>、独立 keystore，零三方依赖（原生 Java + <code>org.json</code>），<code>AudioRecord</code>（<code>VOICE_RECOGNITION</code>）录 3 秒算 RMS / 峰值并显示在界面上，ADB 装 Sony 实机验证遥控器麦能否录到清晰人声 → 决定「有麦录音对比 / 手机当麦 / 无麦节奏版」哪条形态落地。<br>
+  <b>20 句在线试做样例</b>：用真实 API Key 走一遍 <code>videos.list</code> 检索 → 取流 → 字幕轨解析 → 词时间轴对齐 → 播放 / 录音，验证首帧缓冲、切句延迟、字幕轨失败降级与音频焦点双实例，作为原生开发前的最后一关。</div>
+</section>
+
+<!-- 14 -->
+<section id="s14">
+  <h2><span class="num">14</span>查词 · 内置 Anki 词库 · AI 解析 · 自定义复读 <span class="tag t-o">v0.7 新增</span></h2>
+  <p>v0.7 回应两条明确需求：<b>「不认识的单词可以点击查看词根词缀、相似的单词、单词的记忆，内置 Anki 词库方便快速查看；还可以让 AI 解析讲解单词或整句」</b>与<b>「我可以自己定义复读多少次」</b>。四项改动全部落在 <code>产品原型_C在线.html</code>，词库数据与构建脚本一并交付。</p>
+
+  <h3>14.1 设计口径：查词不打断跟读，AI 不变成评分</h3>
+  <ul>
+    <li><b>默认不打扰</b>：跟读页默认焦点仍是字幕区，<code>↑</code> 才进「选词模式」，退出来仍是原来的句子与步骤；不弹键盘、不要求打字、不自动暂停成另一个页面。</li>
+    <li><b>先离线、再 AI</b>：单词卡第一屏永远来自<b>内置词库</b>（本地、零延迟、无配额）；只有按「AI 解析此词 / AI 讲解整句」才进入 AI 浮层。未配 LLM Key 时用<b>本地模板</b>（词库 + 真实句子 + 预标音变）按同一套分点输出，并明确标注「LLM 未配置 · 本地模板输出」；配 Key 后由原生端按可见的提示词调用真实模型。</li>
+    <li><b>只讲解、不评分</b>：AI 解析沿用 §3 循证约束——不评分、不排名、不做音素级纠音；单词讲词义 / 词根 / 记忆 / 用法 / 跟读提示，整句讲直译 / 意群 / 关键词 / 语流音变 / 跟读建议。</li>
+    <li><b>复读次数给默认、给提醒、不强制</b>：默认仍是循证推荐的 1/2/1/3 = 每句 7 遍（4–5 遍自动步骤 + 确认步骤 + 录音）；用户可以按需要调到每步 1–8 遍，浮层脚注保留「单句 4–5 遍就换材料、别在一句上耗太久」的提醒。</li>
+  </ul>
+
+  <h3>14.2 遥控器动线：从字幕里「选中一个词」到「看懂一句话」</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>按键 / 操作</th><th>所在位置</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td><code>↑</code></td><td>跟读页 · 字幕区（默认焦点）</td><td>进入<b>选词模式</b>：光标落在第一个实词上（跳过功能词），自动暂停播放；再按 <code>↑</code> 退出</td></tr>
+      <tr><td><code>← →</code></td><td>选词模式</td><td><b>逐词移动</b>橙色描边光标（不切句、不改步骤、不切句内高亮）；字幕关闭时只亮选中词的位置</td></tr>
+      <tr><td><code>OK</code></td><td>选词模式</td><td>打开<b>单词卡</b>：释义 / 词根词缀 / 记忆 / 相似·同根词 / 原句（高亮该词 + 此处音变）</td></tr>
+      <tr><td><code>↓</code></td><td>选词模式</td><td>退出选词并落到底部第 1 个胶囊（播放 / 暂停），保留当前句</td></tr>
+      <tr><td>鼠标 / 触屏点词</td><td>跟读页字幕</td><td>直接对点中的词打开单词卡，同时停在选词模式（关闭卡片后仍可 <code>← →</code> 换词）</td></tr>
+      <tr><td><code>← →</code> + <code>OK</code></td><td>单词卡浮层</td><td>在 5 个按钮间移动并确认：AI 解析此词 / AI 讲解整句 / 加入·移出生词本 / 回原句重听 / 关闭</td></tr>
+      <tr><td>点相似 / 同根词</td><td>单词卡 · 相似 / 同根词行</td><td>当场切换成该词的单词卡（重新定位它在语料中的原句）</td></tr>
+      <tr><td><code>← →</code> + <code>OK</code></td><td>AI 浮层</td><td>查看 / 收起提示词 · 返回单词卡 · 关闭回跟读</td></tr>
+      <tr><td><code>返回</code></td><td>任意浮层</td><td>逐层退：AI 浮层 → 单词卡 → 复读次数浮层 → API 浮层 → 注记 → 退出选词 → 页面回退（跟读 → 句子清单 → …）</td></tr>
+      <tr><td><code>T</code></td><td>跟读页 / 句子清单 / 设置 等</td><td>打开<b>复读次数浮层</b>（再按 <code>T</code> 或 <code>返回</code> 关闭；设置页第 2 行与句子清单「复读次数」也会打开它）</td></tr>
+      <tr><td>底部页签 11 / 首页「生词本 · 词库」卡</td><td>全局</td><td>进入第 11 页「生词本 · 内置词库」；<code>0–9</code> 仍一键切前 10 页</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>14.3 单词卡：一张卡看完一个词</h3>
+  <div class="grid2">
+    <div class="card flat"><h4>卡片内容（自上而下）</h4><ol>
+      <li><b>词头</b>：词形 + 音标 + 牌组标签（如 TOEFL · 牛津 5000 · 高频 5000）+ 词性 + 生词本状态（未加入 / 生词本 · N 天后）+ 原形（词形变化时）</li>
+      <li><b>释义</b>：中文释义（合并自开源词表，清洗为简洁口径）；功能词附弱读 / 语流提示</li>
+      <li><b>词根词缀</b>：按词素拆成色块（<code>creat</code> 创造 + <code>ive</code> 形容词后缀 + <code>ity</code> 名词后缀），下方一行「拆解：…」；无拆解的给出原因与替代记法（功能词只记弱读；基础词 / 借词整体记）</li>
+      <li><b>记忆</b>：有拆解 → 「拆词记忆 + 同族 / 形近」；无拆解 → 「语境记忆（取自真实语料原句）+ 拼读分块」；功能词 → 弱读记忆</li>
+      <li><b>相似 / 同根词</b>：同词根族优先，不足再按编辑距离补形近词；每个 chip 带简短释义，点选即查</li>
+      <li><b>原句</b>：该词在真实语料里的句子（当前句或语料例句），目标词高亮，附句时间窗与「此处音变」（若有预标连读 / 弱读 / 缩略等）</li>
+      <li><b>操作条</b>：AI 解析此词（主按钮）· AI 讲解整句 · 加入 / 移出生词本 · 回原句重听 · 关闭</li>
+    </ol></div>
+    <div class="card flat"><h4>原句定位与回原句重听</h4>
+      <ul>
+        <li>从当前句选词：原句 = 当前句；「回原句重听」直接重听该句。</li>
+        <li>从生词本 / 词库页打开：先在<b>当前句</b>找，再找<b>本视频其它小节</b>，最后扫<b>全部真实语料</b>；卡片上会写明「频道《标题》· 小节 N」。</li>
+        <li>按「回原句重听」会跳到对应小节与句子（保留当前步骤），再开始重听。</li>
+        <li>词形变化（复数 / 过去式 / ing / 所有格等）自动还原到原形词条并在卡片上注明，如 <code>going → go 的不规则形式</code>；口语缩略（<code>you're</code>、<code>don't</code> 等）单独成条。</li>
+      </ul>
+      <div class="note" style="margin-bottom:0"><b>词形覆盖：</b>内置词库按真实语料的 819 个词形建索引；对于其它词形，<code>resolveWord()</code> 会依次尝试去 <code>'s</code> / 复数 / 三单 / ing / ed / ly / er 等还原原形再查，仍查不到时卡片提示「暂未收录」并引导用 AI 解析按构词即时讲解。</div>
+    </div>
+  </div>
+
+  <h3>14.4 内置 Anki 词库：721 词条 / 819 词形 / 131 条含词根拆解</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>项目</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>词表来源</td><td>开源项目 qwerty-learner 的公开词表（Raw GitHub）：<code>Longman_Communication_3000</code>（朗文 3000）、<code>Oxford5000</code>（牛津 5000）、<code>common5000</code>（高频 5000）、<code>CET4_T / CET6_T</code>、<code>IELTS_3_T</code>、<code>TOEFL_3_T</code> 提供<b>中文释义</b>；<code>top2000words</code> 仅提供词性。下载缓存于 <code>data/dict_src/</code>。</td></tr>
+      <tr><td>规模</td><td><b>721 个词条 · 819 个词形</b>（覆盖原型内嵌 178 句真实语料里出现的全部词形）；其中 <b>131 条含词根词缀拆解</b>、<b>92 个词根组</b>；未收录词形 0。</td></tr>
+      <tr><td>牌组分布</td><td>朗文 3000 508 · 牛津 5000 506 · 高频 5000 472 · CET-4 175 · IELTS 175 · CET-6 108 · TOEFL 104 · 内置补充（专业术语 / 人名地名 / 口语拼写补录）67 · 口语缩略 19（按词形计数，一个词可属多个牌组）。</td></tr>
+      <tr><td>词条结构</td><td><code>{zh 中文释义, p 音标, ps 词性, d 牌组标签, r 词根词缀拆解[[词素, 释义, 类型]…], s 相似 / 同根词, m 记忆法, fx 功能词标记, wk 弱读, na 未收录}</code>；另有顶层 <code>idx</code>（词形 → 词条 key）与 <code>note</code>（词形说明，如词形还原、不规则形式）。</td></tr>
+      <tr><td>拆词算法</td><td><code>tools/build_anki_deck.py::decompose()</code>：先枚举前缀链（空 / 单前缀 / 双前缀）与后缀链，再在词根表里匹配 <code>root + 可选后缀</code> 或 <code>root + 双后缀</code>（支持还原不发音 e，如 <code>creativity → creat + ive + ity</code>）；无词根命中时退回「高产出前缀 + 词干 + 后缀」；同族词根归并到同一 canonical root 生成「同根词」；对 <code>city / very / family / interesting</code> 等易误拆词设黑名单。</td></tr>
+      <tr><td>构建与嵌入</td><td><code>python3 tools/build_anki_deck.py</code> → <code>data/anki_deck.json</code>（约 243 KB）；<code>--embed 产品原型_C在线.html</code> 把压缩后的 <code>DECK</code>（约 174 KB）写入原型占位注释，整份原型 HTML 离线打开即可查词，不依赖网络。</td></tr>
+      <tr><td>生词本与间隔</td><td>「加入生词本」记入本机偏好（<code>localStorage['shadow_vocab']</code>），沿用 Anki 节奏 <b>1 → 3 → 7 → 15 天</b>；第 11 页提供「生词本 / 本节生词 / 本视频 / 全部内置」四档与概况卡（词条 / 词形 / 含词根拆解 / 词根组、来源牌组计数、今日新卡与待复习）。原生版计划与 Anki <code>.apkg</code> 互通。</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>口径说明：</b>释义合并不代表权威词典；词根词缀为规则自动拆解 + 67 条人工补录，只作记忆辅助，可能有可争议的拆法（如部分基础词不拆）。未命中的词不编造，直接说明「未匹配到词根词缀」并引导用 AI 按构词与语境讲解。</div>
+
+  <h3>14.5 AI 解析：单词 6 段、整句 5 段，提示词可见</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>粒度</th><th>输出分段（本地模板 / LLM 同结构）</th><th>输入依据</th></tr></thead>
+    <tbody>
+      <tr><td><b>单词</b>（AI 解析此词）</td><td>① 词义与读音（词性 / 释义 / 音标 / 弱读）② 词根词缀（词素 + 释义；功能词说明不做拆解）③ 记忆 ④ 同根 / 形近词 ⑤ 在本文原句中的用法（原句、位置、前后搭配、此处音变）⑥ 跟读提示（重读 / 弱读、先 0.8x 再 1.0x）</td><td>词库词条（zh / p / ps / r / s / m）+ 所在原句与词序位置 + 预标语流音变</td></tr>
+      <tr><td><b>整句</b>（AI 讲解整句）</td><td>① 整句与逐词直译（词库拼接，标注「只帮助抓大意，不是通顺译文」）② 意群切分（真实 <code>chunks</code>，过长的提示再按逗号拆）③ 关键词（实词 + 音标 + 词根）④ 语流音变（真实预标；无则说明按意群平稳读）⑤ 跟读建议（语速 wpm、词数、时长、快慢策略与重弱读提示）</td><td>句子文本、词级时间轴、语块、音变标注、小节 wpm</td></tr>
+      <tr><td><b>提示词</b>（查看提示词）</td><td>单词：角色（影子跟读 TV 英语讲解助手）、简体中文 / 口语化 / 克制（≤160 字）、5 点结构、<b>不评分不排名</b>、单词 + 原形 + 音标 + 词性 + 词典释义 + 内置拆解 + 所在原句 + 学习者水平 B1。<br>整句：同角色（≤220 字）、5 点结构、句子 + 词级时间轴（<code>词@ms</code>）+ 显式音变 + 学习者水平 B1。</td><td>原型内直接可展开查看（<code>pre.ai-prompt</code>），原生端发给自己配置的 LLM 时使用同一段提示词</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>状态与标注</b>：未配置 STT/LLM Key → 标签「LLM 未配置 · 本地模板输出」，副标题说明「到 设置 → API Key 配对后由真实模型生成」；已配置 → 「LLM · 已配置 Key（演示输出）」。API 浮层 STT / LLM 行同步改为「用于 AI 解析（单词 / 整句）与语音键；留空则 AI 解析走内置模板」。</li>
+    <li><b>演示节奏</b>：打开 AI 浮层先显示「AI 正在解析单词 / 讲解整句…」约 0.46 s，再分点淡入（对应原生端流式返回）。</li>
+    <li><b>返回链</b>：<code>返回</code> 先关 AI 回到单词卡（不丢词、不丢原句），再按一次关单词卡回到字幕（保留选词光标）。</li>
+  </ul>
+
+  <h3>14.6 自定义复读次数：默认 1/2/1/3 = 7 遍，每一步 1–8 遍可调</h3>
+  <div class="grid2">
+    <div class="card flat"><h4>调什么</h4>
+      <p style="margin-bottom:8px">七步法里 4 个<b>自动步骤</b>各自重复几遍，练满自动进入下一步：</p>
+      <ul>
+        <li>① 盲听（字幕关）—— 默认 <b>1</b> 遍</li>
+        <li>② 小声跟读 mumbling —— 默认 <b>2</b> 遍</li>
+        <li>③ 同步朗读（看原文）—— 默认 <b>1</b> 遍</li>
+        <li>⑤ 不看原文跟读（延迟 0.5–1 s）—— 默认 <b>3</b> 遍</li>
+      </ul>
+      <p>第 4 步「弄懂原文」、第 6 步「单练难点」、第 7 步「录音对比」仍由 <code>OK</code> / 语音键确认，不计入自动遍数。默认合计 <b>每句 7 遍</b>，与 v0.6 完全一致。</p>
+    </div>
+    <div class="card flat"><h4>怎么调（浮层交互）</h4>
+      <ul>
+        <li>入口：跟读页按 <code>T</code>；设置页第 2 行「复读次数」；句子清单右栏「复读次数」行（按 <code>OK</code>）。</li>
+        <li>每行「− 数字 ＋」：<code>← →</code> 选按钮、<code>OK</code> 减 / 加 1 遍（范围 1–8）；底部推荐预设：<b>原配方 1/2/1/3（7 遍）· 轻量 1/1/1/2（5 遍）· 加量 2/2/2/4（10 遍）· 每步 3 遍（12 遍）</b>。</li>
+        <li>实时汇总条：「每句合计 N 遍（4 个自动步骤）」+ 顺序展开（盲听 x 遍 → 小声跟读 x 遍 → 同步朗读 x 遍 →（第 4 步弄懂原文）→ 不看原文 x 遍）。</li>
+        <li>修改即生效并写入本机（<code>localStorage['shadow_loop']</code>）；关闭浮层回到原页面并提示当前配方。</li>
+      </ul>
+    </div>
+  </div>
+  <ul>
+    <li><b>全链路联动</b>：跟读页标题行「第 n / 7 步 · 同步朗读 3 遍 · …」与右上角「第 k / N 遍」；每遍结束 toast「同步朗读 3 遍 · 第 2 / 3 遍」；句子清单「复读次数：盲听 1 · 小声 2 · 同步 1 · 脱稿 3 遍（每句 7 遍 · 按 T 修改）」；小结页「复读轮次 7 遍 / 句（复读 1/2/1/3）· 录音 1 轮」；设置页首屏「复读次数 1 / 2 / 1 / 3 遍」。</li>
+    <li><b>与步骤状态机的关系</b>：<code>STEPS</code> 中第 1 / 2 / 3 / 5 步为自动步，<code>stepLoops(i)</code> 取自 <code>loopCfg</code>；<code>tick()</code> 在每遍播完后 <code>P.repeat++</code>，未满 <code>need</code> 则 0.42 s 后重开同一句，满 <code>need</code> 才 <code>nextStep()</code>。第 4 / 6 / 7 步不读 <code>loopCfg</code>。</li>
+    <li><b>循证边界</b>：浮层脚注写明「单句 4–5 遍就换材料；想多磨几句可以调高，但别在同一句上耗太久」。可调的出发点是不同材料难度（快语速 TED 可能需要更多同步朗读）与个人时间，而不是鼓励死磕一句。</li>
+  </ul>
+
+  <h3>14.7 原型新增页面与快捷键（v0.7 汇总）</h3>
+  <ul>
+    <li><b>第 11 页「生词本 · 词库」</b>：左列四档范围（生词本 / 本节生词 / 本视频 / 全部内置；<code>← →</code> 在顶部页签间移动，<code>↓</code> 进列表，<code>OK</code> 打开单词卡）；右列「内置词库 · 概况」与「Anki 间隔复习 · 生词本」（今日新卡 / 待复习 / 间隔节奏 / 复习方式）+「回首页」。</li>
+    <li><b>首页</b>：五张入口卡（真实语料册 / 长视频怎么练 / <b>生词本 · 词库</b> / 学习记录 / 设置与诊断），生词本卡显示「内置 721 词条 · 词根 / 相似词 / 记忆 · 已收藏 N 张」。</li>
+    <li><b>快捷键</b>：<code>T</code> 复读次数浮层；<code>↑</code> 选词；<code>0–9</code> 切前 10 页（第 11 页用底部页签或首页卡）；其余沿用 v0.6。</li>
+    <li><b>设置页</b>：新增「复读次数」与「查词 / AI（词根词缀 · Anki 词库 · LLM）」两行；API 浮层 STT / LLM 说明更新为 AI 解析用途。</li>
+  </ul>
+
+  <h3>14.8 下一步（v0.7 之后）</h3>
+  <div class="warn"><b>真实 LLM 接入</b>：在原生端用设置里的 LLM Key 按原型「查看提示词」的同一段提示词调用模型，替换本地模板输出，并保留「LLM 未配置 · 本地模板输出」的降级态。<br>
+  <b>词库校对与扩展</b>：当前 721 词条覆盖原型 178 句；全量 1,366 句上线前应重跑 <code>build_anki_deck.py</code>，并把误拆 / 漏拆词补进人工表；原生版加 Anki <code>.apkg</code> 导入导出与生词本云端备份（可选）。<br>
+  <b>P0 仍待办</b>：麦克风探针 APK（<code>com.fubao.shadow</code>）与 20 句在线取流 / 字幕轨试做样例未动，仍按 §13.4 排在原生开发之前。</div>
+</section>
+
+<footer>
+  <p><b>资料来源：</b>echo-type.app 官网与 GitHub（Talljack/echo-type）、作者博客、parroto.app 官网（含 /shadowing、/dictation、/pricing、Kawai Startup 2026 公告）、App Store 与 apppricer 价格记录（2026-12-16 核价）、iTechGuides 评测、火山引擎「Android TV OS 如何正确捕获电视遥控器麦克风音频输入」、Android Developers MediaRecorder / AudioSource / Sharing audio input 文档；以及 X 上 @FelixxMoon《英语听说高效学习方案（循证版）》（2026-11-28，42 分钟阅读，80+ 篇文献、Crossref 核 DOI、中国大陆网络实测资源清单）。</p>
+  <p>循证长文中的效应量用于比较「哪种方法更值得花时间」，不是效果保证；研究多在课堂中进行。第三方收入、流量、用户规模为估算或厂商自报口径，部分数字互相不一致，仅作方向参考。<b>v0.4 前提：YouTube 按可访问处理，且只采用 C 在线直播流形态</b>；循证长文 6.5 节的大陆网络实测记录仅作为该文自身的背景信息，不作为本项目约束。本文档为内部讨论稿 v0.7，不含原生代码；UI 视觉稿与交互见同目录 <code>产品原型_C在线.html</code>（v0.7），真实语料数据见 <code>data/youtube_corpus.json</code>（抓取脚本 <code>tools/fetch_youtube_corpus.py</code>），Parroto 推荐候选见 <code>data/parroto_defaults.json</code>（<code>tools/fetch_parroto_defaults.py</code>），内置 Anki 词库见 <code>data/anki_deck.json</code>（构建脚本 <code>tools/build_anki_deck.py</code>，词表缓存 <code>data/dict_src/</code>）。</p>
+</footer>
+
+</main>
+</div>
+</div>
+</body>
+</html>

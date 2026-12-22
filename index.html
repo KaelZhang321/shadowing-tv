@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Parrot Shadowing TV — a native Android TV shadowing English learning app with whole-sentence clips, 764 online courses and a 7-step practice method.">
+<title>Parrot Shadowing TV · Shadowing English on Android TV</title>
+<link rel="icon" href="assets/brand-logo.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/brand-logo.png" alt="Parrot Shadowing TV logo">
+      <div><b data-en="Parrot Shadowing TV" data-zh="鹦鹉跟读 TV">Parrot Shadowing TV</b><span>PARROT SHADOWING TV · v1.4.0</span></div>
+    </a>
+    <nav class="nav-links">
+      <a href="#features" data-en="Features" data-zh="核心功能">Features</a>
+      <a href="#architecture" data-en="Architecture" data-zh="系统架构">Architecture</a>
+      <a href="#algorithm" data-en="Whole-sentence algorithm" data-zh="整句切分算法">Whole-sentence algorithm</a>
+      <a href="#gallery" data-en="Screenshots" data-zh="界面配图">Screenshots</a>
+      <a href="#start" data-en="Get started" data-zh="快速开始">Get started</a>
+    </nav>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">中文</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge"><i></i><span data-en="NATIVE ANDROID TV · ONLINE CORPUS · v1.4.0" data-zh="原生 Android TV · 在线语料 · v1.4.0">NATIVE ANDROID TV · ONLINE CORPUS · v1.4.0</span></div>
+        <h1 data-en="Shadow real English, <em>one whole sentence</em> at a time." data-zh="用真实英语素材，<em>一句一句</em>练影子跟读。">Shadow real English, <em>one whole sentence</em> at a time.</h1>
+        <p class="lead" data-en="Parrot Shadowing TV brings a 10-foot living-room shadowing trainer to Android TV: 764 real YouTube courses streamed on demand, sentence-accurate clipping, a 7-step repeat-after-speech drill, voice comparison and an optional AI tutor." data-zh="鹦鹉跟读 TV 是为电视大屏打造的英语影子跟读训练器：764 门真实 YouTube 课程在线点播、整句级精准截取、七步跟读法、语音对比，以及可选 AI 辅导。">Parrot Shadowing TV brings a 10-foot living-room shadowing trainer to Android TV: 764 real YouTube courses streamed on demand, sentence-accurate clipping, a 7-step repeat-after-speech drill, voice comparison and an optional AI tutor.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="tv/dist/shadowing-tv.apk" download>⬇ <span data-en="Download APK (v1.4.0)" data-zh="下载 APK（v1.4.0）">Download APK (v1.4.0)</span></a>
+          <a class="btn btn-ghost" href="https://github.com/KaelZhang321/shadowing-tv">★ <span data-en="View on GitHub" data-zh="查看 GitHub 源码">View on GitHub</span></a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>764</b><span data-en="playable courses" data-zh="门可播课程">playable courses</span></div>
+          <div class="stat"><b>20,041</b><span data-en="aligned sentences" data-zh="句对齐语料">aligned sentences</span></div>
+          <div class="stat"><b>274</b><span data-en="channels" data-zh="个频道来源">channels</span></div>
+          <div class="stat"><b>7</b><span data-en="shadowing steps" data-zh="步跟读法">shadowing steps</span></div>
+        </div>
+      </div>
+      <div class="hero-art"><img src="assets/brand-art.png" alt="Illustration of Parrot Shadowing TV on a TV screen with sound waves" width="1280" height="720"></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <p class="eyebrow" data-en="WHAT IT DOES" data-zh="核心能力">WHAT IT DOES</p>
+      <h2 data-en="Built for the remote, tuned for real speech" data-zh="为遥控器而设计，为真实语音而调校">Built for the remote, tuned for real speech</h2>
+      <p class="section-sub" data-en="Everything runs on a native Canvas UI over a small Python online service — no WebView, no local media files on the TV, and no API keys stored on the device." data-zh="客户端采用原生 Canvas UI，配合轻量 Python 在线服务——不用 WebView、电视本地不存媒体文件、API Key 也不会下发到设备。">Everything runs on a native Canvas UI over a small Python online service — no WebView, no local media files on the TV, and no API keys stored on the device.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ico">✂</div>
+          <h3 data-en="Whole-sentence clipping" data-zh="整句截取">Whole-sentence clipping</h3>
+          <p data-en="Rule-based SBD + ASR word-level timing + dynamic programming keeps each clip from the first word to the last, without cutting mid-sentence." data-zh="规则式 SBD 句界 + ASR 词级时间戳校准 + 动态规划最优分句，保证每个片段从首词到末词完整闭合。">Rule-based SBD + ASR word-level timing + dynamic programming keeps each clip from the first word to the last, without cutting mid-sentence.</p>
+        </div>
+        <div class="card orange">
+          <div class="ico">7</div>
+          <h3 data-en="Seven-step shadowing" data-zh="七步跟读法">Seven-step shadowing</h3>
+          <p data-en="Listen → quiet shadow → sync shadow → understand → shadow without script → A/B compare → summary, with sentence looping and speed control." data-zh="盲听 → 小声跟读 → 同步跟读 → 弄懂原文 → 不看原文跟读 → 录音对比 → 总结，支持单句复读与语速调节。">Listen → quiet shadow → sync shadow → understand → shadow without script → A/B compare → summary, with sentence looping and speed control.</p>
+        </div>
+        <div class="card purple">
+          <div class="ico">▦</div>
+          <h3 data-en="10-foot TV layout" data-zh="10 英尺大屏布局">10-foot TV layout</h3>
+          <p data-en="Left sidebar filters (source / CEFR / duration / topic), 3-column 16:9 cards, off-screen virtualization and a clear focus ring for 764 courses." data-zh="左侧筛选栏（来源 / 分级 / 时长 / 主题）+ 右侧 3 列 16:9 封面网格，屏外卡片虚拟化，764 门课程依然流畅。">Left sidebar filters (source / CEFR / duration / topic), 3-column 16:9 cards, off-screen virtualization and a clear focus ring for 764 courses.</p>
+        </div>
+        <div class="card">
+          <div class="ico">◎</div>
+          <h3 data-en="Adaptive CEFR placement" data-zh="自测定级与难度过滤">Adaptive CEFR placement</h3>
+          <p data-en="A 3-sentence self-test sets a tier (Listen-wide / Refined / Slow) and hides overly hard material; one click shows all levels." data-zh="3 句听力自测设定档位（泛听 / 精练 / 暂缓），自动隐藏过难课程；一键「显示全部难度」即可放开。">A 3-sentence self-test sets a tier (Listen-wide / Refined / Slow) and hides overly hard material; one click shows all levels.</p>
+        </div>
+        <div class="card orange">
+          <div class="ico">◉</div>
+          <h3 data-en="Voice + AI tutor" data-zh="语音识别与 AI 辅导">Voice + AI tutor</h3>
+          <p data-en="On-device speech recognition scores your shadowing; an OpenAI-compatible LLM tutor is proxied server-side so the TV never holds the key." data-zh="端侧语音识别给跟读打分；OpenAI 兼容的 LLM 辅导由服务端代理，电视端不持有密钥。">On-device speech recognition scores your shadowing; an OpenAI-compatible LLM tutor is proxied server-side so the TV never holds the key.</p>
+        </div>
+        <div class="card purple">
+          <div class="ico">▤</div>
+          <h3 data-en="8-week study plan" data-zh="8 周计划与学习记录">8-week study plan</h3>
+          <p data-en="Baseline vs. current WPM and pause metrics, daily goal, spaced-review queue and easy/hard alternation, all stored locally on the TV." data-zh="每周基线对比（语速 WPM / 句中停顿）、每日目标、复习队列与易难交替，全部保存在电视本地。">Baseline vs. current WPM and pause metrics, daily goal, spaced-review queue and easy/hard alternation, all stored locally on the TV.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture">
+    <div class="wrap">
+      <p class="eyebrow" data-en="SYSTEM DESIGN" data-zh="系统架构">SYSTEM DESIGN</p>
+      <h2 data-en="Thin TV client, online corpus engine" data-zh="轻量电视客户端 + 在线语料引擎">Thin TV client, online corpus engine</h2>
+      <p class="section-sub" data-en="The client is pure Java on Android (SDK 21–35) with a custom 1920×1080 Canvas renderer. The Python service handles catalog, subtitle alignment, audio range streaming and the LLM proxy." data-zh="客户端为纯 Java Android 应用（SDK 21–35），自绘 1920×1080 Canvas 界面；Python 服务负责目录、字幕对齐、音频分段流与 LLM 代理。">The client is pure Java on Android (SDK 21–35) with a custom 1920×1080 Canvas renderer. The Python service handles catalog, subtitle alignment, audio range streaming and the LLM proxy.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 1080 340" role="img" aria-label="System architecture diagram">
+          <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF8B4B"/></marker></defs>
+          <text class="d-title" x="36" y="34" data-en="Android TV client (Java · custom Canvas UI)" data-zh="Android TV 客户端（Java · 自绘 Canvas UI）">Android TV client (Java · custom Canvas UI)</text>
+          <rect class="d-box" x="36" y="50" width="430" height="236" rx="14"/>
+          <text class="d-head" x="60" y="84">MainActivity → Ui</text>
+          <text class="d-txt" x="60" y="112" data-en="Pages / Kit / Theme  —  10-foot focus &amp; drawing" data-zh="Pages / Kit / Theme  —  10-foot 焦点与绘制">Pages / Kit / Theme  —  10-foot focus &amp; drawing</text>
+          <text class="d-txt" x="60" y="142" data-en="Shelf / Model / Progress / Review / Plan" data-zh="Shelf / Model / Progress / Review / Plan">Shelf / Model / Progress / Review / Plan</text>
+          <text class="d-txt" x="60" y="172" data-en="OnlineApi (JSON)  ·  StreamPlayer (HTTP range)" data-zh="OnlineApi（JSON） · StreamPlayer（HTTP Range）">OnlineApi (JSON)  ·  StreamPlayer (HTTP range)</text>
+          <text class="d-txt" x="60" y="202" data-en="Voice recognition  ·  Microphone A/B compare" data-zh="语音识别 · 录音 A/B 对比">Voice recognition  ·  Microphone A/B compare</text>
+          <text class="d-txt" x="60" y="246" data-en="No WebView · no local media · no API key" data-zh="无 WebView · 本地不存媒体 · 不持有 API Key">No WebView · no local media · no API key</text>
+
+          <text class="d-title" x="614" y="34" data-en="Online service (Python stdlib · server/app.py)" data-zh="在线服务（Python 标准库 · server/app.py）">Online service (Python stdlib · server/app.py)</text>
+          <rect class="d-box" x="614" y="50" width="430" height="236" rx="14"/>
+          <text class="d-head" x="638" y="84">/api/catalog · /api/video · /api/health</text>
+          <text class="d-txt" x="638" y="114">/api/stream · /api/audio · /api/ai</text>
+          <text class="d-txt" x="638" y="150" data-en="yt-dlp + tools/fetch_youtube_corpus.py" data-zh="yt-dlp + tools/fetch_youtube_corpus.py">yt-dlp + tools/fetch_youtube_corpus.py</text>
+          <text class="d-txt" x="638" y="180" data-en="SBD + ASR word timing + DP segmentation" data-zh="SBD + ASR 词级时间戳 + DP 最优分句">SBD + ASR word timing + DP segmentation</text>
+          <text class="d-txt" x="638" y="210" data-en="Server-side LLM proxy (key never on TV)" data-zh="服务端 LLM 代理（Key 不下发电视）">Server-side LLM proxy (key never on TV)</text>
+          <text class="d-txt" x="638" y="246" data-en="764 courses · 20,041 sentences · 1.48 MB catalog" data-zh="764 门课程 · 20,041 句 · 目录 1.48 MB">764 courses · 20,041 sentences · 1.48 MB catalog</text>
+
+          <path class="d-arrow" d="M474,140 L606,140"/>
+          <path class="d-arrow" d="M606,198 L474,198"/>
+          <text class="d-txt" x="490" y="128" fill="#FF8B4B" data-en="HTTP" data-zh="请求">HTTP</text>
+          <text class="d-txt" x="490" y="220" fill="#FF8B4B" data-en="JSON / audio" data-zh="JSON / 音频">JSON / audio</text>
+
+          <text class="d-title" x="36" y="322" data-en="Source: public YouTube English CC captions + audio streams (on-demand, no redistribution)" data-zh="数据源：公开 YouTube 英文 CC 字幕与音频流（按需在线获取，不分发内容）">Source: public YouTube English CC captions + audio streams (on-demand, no redistribution)</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALGORITHM & DATA -->
+  <section id="algorithm">
+    <div class="wrap">
+      <p class="eyebrow" data-en="WHOLE-SENTENCE CLIPPING" data-zh="整句截取算法">WHOLE-SENTENCE CLIPPING</p>
+      <h2 data-en="Never cut a sentence in half" data-zh="尽可能不把一句话截成两半">Never cut a sentence in half</h2>
+      <p class="section-sub" data-en="Human CC json3 cues are merged into a token stream and aligned monotonically to ASR word-level timestamps (tOffsetMs). A shortest-path DP then chooses boundaries: strong reward for sentence-ending punctuation, mild signal for pauses at comma/ellipsis, hard limits of 3–34 words and 0.7–22 s. Clip windows are calibrated to the first and last word with 180 ms tail protection." data-zh="将人工 CC 的 json3 cue 合并成词流，单调对齐到 ASR 词级时间戳（tOffsetMs），再用最短路径 DP 选边界：句末标点强奖励、逗号/省略号处停顿弱辅助、3–34 词与 0.7–22 秒硬约束；句窗按首末词校准并保留 180 ms 尾音。">Human CC json3 cues are merged into a token stream and aligned monotonically to ASR word-level timestamps (tOffsetMs). A shortest-path DP then chooses boundaries: strong reward for sentence-ending punctuation, mild signal for pauses at comma/ellipsis, hard limits of 3–34 words and 0.7–22 s. Clip windows are calibrated to the first and last word with 180 ms tail protection.</p>
+      <div class="metrics">
+        <div>
+          <table>
+            <thead><tr><th data-en="Metric (120-course A/B)" data-zh="指标（120 门课 A/B）">Metric (120-course A/B)</th><th data-en="Legacy" data-zh="旧版">Legacy</th><th>v1.4</th></tr></thead>
+            <tbody>
+              <tr><td data-en="Complete-sentence rate" data-zh="整句率（句末标点结尾）">Complete-sentence rate</td><td>76.6%</td><td class="good">76.9%</td></tr>
+              <tr><td data-en="Comma / half-sentence endings" data-zh="逗号 / 半句结尾">Comma / half-sentence endings</td><td>8.4%</td><td class="good">5.9%</td></tr>
+              <tr><td data-en="Fragments under 700 ms" data-zh="&lt;700 ms 碎片句">Fragments under 700 ms</td><td>44</td><td class="good">3</td></tr>
+              <tr><td data-en="Overlapping neighbour clips" data-zh="相邻句时间重叠">Overlapping neighbour clips</td><td>25</td><td class="good">0</td></tr>
+              <tr><td data-en="Last word to clip end" data-zh="末词距句尾">Last word to clip end</td><td>1299 ms</td><td class="good">599 ms</td></tr>
+              <tr><td data-en="Tail shorter than 120 ms" data-zh="尾音不足 120 ms">Tail shorter than 120 ms</td><td>4.0%</td><td class="good">0.3%</td></tr>
+            </tbody>
+          </table>
+          <p class="note" data-en="Ceiling note: only 32% of source cues end with sentence punctuation, so recovery beyond ~77% would require ASR re-punctuation. See tools/eval_sentence_split.py." data-zh="数据上限说明：原始 cue 中仅 32% 自带句末标点，要再提升整句率需要重新做 ASR 加标点；评测脚本见 tools/eval_sentence_split.py。">Ceiling note: only 32% of source cues end with sentence punctuation, so recovery beyond ~77% would require ASR re-punctuation. See tools/eval_sentence_split.py.</p>
+        </div>
+        <div class="pipeline">
+          <h3 data-en="Full-catalog sync funnel" data-zh="全站课程同步漏斗">Full-catalog sync funnel</h3>
+          <div class="step"><b>1712</b><div class="bar"><i style="width:100%"></i></div><span data-en="catalog lessons · 25 topics" data-zh="目录课程 · 25 主题">catalog lessons · 25 topics</span></div>
+          <div class="step"><b>1068</b><div class="bar"><i style="width:62%"></i></div><span data-en="YouTube lessons" data-zh="YouTube 类课程">YouTube lessons</span></div>
+          <div class="step"><b>1042</b><div class="bar"><i style="width:60%"></i></div><span data-en="unique video IDs" data-zh="去重 videoId">unique video IDs</span></div>
+          <div class="step"><b>732</b><div class="bar"><i style="width:43%"></i></div><span data-en="English CC / auto captions" data-zh="英文字幕命中">English CC / auto captions</span></div>
+          <div class="step"><b>764</b><div class="bar"><i style="width:45%"></i></div><span data-en="playable courses (incl. curated 32)" data-zh="门可播课程（含精选 32）">playable courses (incl. curated 32)</span></div>
+          <p class="note" data-en="Excluded honestly: 644 audio/video lessons without a YouTube source, 196 removed/private, 72 without English captions, 39 throttled by YouTube HTTP 429, 3 region-blocked. Generated datasets are gitignored; see data/README.md." data-zh="如实排除：644 门 audio/video 无 YouTube 源、196 门下架/私有、72 门无英文字幕、39 门遭遇 HTTP 429 限流、3 门地区限制。生成数据不入库，见 data/README.md。">Excluded honestly: 644 audio/video lessons without a YouTube source, 196 removed/private, 72 without English captions, 39 throttled by YouTube HTTP 429, 3 region-blocked. Generated datasets are gitignored; see data/README.md.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <p class="eyebrow" data-en="SCREENSHOTS" data-zh="界面配图">SCREENSHOTS</p>
+      <h2 data-en="See it on the big screen" data-zh="大屏效果一览">See it on the big screen</h2>
+      <p class="section-sub" data-en="Real 1920×1080 captures from the Android TV verification archive; click any image to enlarge. The home view carries the v1.4 brand lockup and full-catalog stats." data-zh="来自 Android TV 实机验证档案的 1920×1080 真机截图，点击可放大；首页已更新为 v1.4 品牌与全站课程规模。">Real 1920×1080 captures from the Android TV verification archive; click any image to enlarge. The home view carries the v1.4 brand lockup and full-catalog stats.</p>
+      <div class="gallery">
+        <figure class="shot"><img loading="lazy" src="assets/screens/home-v14.png" alt="Home screen" data-cap-en="Home — 764 courses, daily goal, placement entry" data-cap-zh="首页 — 764 门课程、每日目标、自测定级入口"><figcaption><span data-en="Home · 764-course online library" data-zh="首页 · 764 门在线课程">Home · 764-course online library</span><span>01</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="tv/docs/screenshots/04_shelf_cards.png" alt="Course shelf" data-cap-en="Course shelf — source / level / duration / topic filters and 16:9 cards" data-cap-zh="在线语料册 — 来源 / 分级 / 时长 / 主题筛选与 16:9 封面"><figcaption><span data-en="Course shelf &amp; filters" data-zh="语料册与筛选">Course shelf &amp; filters</span><span>02</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="tv/docs/screenshots/08_practice_main.png" alt="7-step practice" data-cap-en="Step 2 of 7 — quiet shadowing with sentence timing" data-cap-zh="七步法第 2 步 — 小声跟读与句窗时间轴"><figcaption><span data-en="7-step shadowing practice" data-zh="七步跟读主屏">7-step shadowing practice</span><span>03</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="tv/docs/screenshots/21_compare.png" alt="Recording comparison" data-cap-en="A/B comparison of your recording against the native speaker" data-cap-zh="录音与原声 A/B 对比"><figcaption><span data-en="Voice recording &amp; A/B compare" data-zh="录音与原声对比">Voice recording &amp; A/B compare</span><span>04</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="tv/docs/screenshots/23_summary.png" alt="Section summary" data-cap-en="Per-section summary with word-level feedback" data-cap-zh="小节总结与词级反馈"><figcaption><span data-en="Practice summary" data-zh="练习总结">Practice summary</span><span>05</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="tv/docs/screenshots/38_level_test.png" alt="CEFR self-test" data-cap-en="3-sentence CEFR placement test" data-cap-zh="3 句听力自测定级"><figcaption><span data-en="CEFR placement test" data-zh="听力自测定级">CEFR placement test</span><span>06</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="tv/docs/screenshots/50_stats_plan.png" alt="8-week plan" data-cap-en="8-week study plan and baseline vs. current metrics" data-cap-zh="8 周学习计划与基线对比"><figcaption><span data-en="8-week plan &amp; progress" data-zh="8 周计划与学习记录">8-week plan &amp; progress</span><span>07</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="tv/docs/screenshots/34_settings.png" alt="Settings and diagnostics" data-cap-en="Settings &amp; diagnostics: service health, LLM proxy, render timing" data-cap-zh="设置与诊断：在线服务、LLM 代理、绘制性能"><figcaption><span data-en="Settings &amp; diagnostics" data-zh="设置与诊断">Settings &amp; diagnostics</span><span>08</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET STARTED -->
+  <section id="start">
+    <div class="wrap">
+      <p class="eyebrow" data-en="GET STARTED" data-zh="快速开始">GET STARTED</p>
+      <h2 data-en="Run it in three commands" data-zh="三步跑起来">Run it in three commands</h2>
+      <p class="section-sub" data-en="Android SDK 35 + build-tools 35, JDK 17+, Python 3 with yt-dlp, Node 18+ and Chrome (optional for full sync). Generated corpora and the signing keystore are intentionally excluded from the public repo." data-zh="需要 Android SDK 35 + build-tools 35、JDK 17+、Python 3 + yt-dlp、Node 18+ 与 Chrome（全站同步可选）。生成语料与签名密钥不随公开仓库分发。">Android SDK 35 + build-tools 35, JDK 17+, Python 3 with yt-dlp, Node 18+ and Chrome (optional for full sync). Generated corpora and the signing keystore are intentionally excluded from the public repo.</p>
+      <div class="code-grid">
+        <pre><span class="c"># 1) Build the corpus (or set a short VIDEO_IDS list)</span>
+<span class="k">python3</span> tools/sync_parroto_corpus.py
+
+<span class="c"># 2) Start the online service</span>
+<span class="k">python3</span> server/app.py --host 0.0.0.0 --port 8765 \
+  --cache /tmp/shadowing_cache
+
+<span class="c"># 3) Install the signed APK &amp; set the host in TV Settings</span>
+adb install -r tv/dist/shadowing-tv.apk
+
+<span class="c"># Tests: 49 JUnit unit tests</span>
+(cd tv &amp;&amp; ./tools/run_unit_tests.sh)</pre>
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3 data-en="Want the full story?" data-zh="想了解更多？">Want the full story?</h3>
+            <p data-en="Product spec, sentence-splitting A/B evaluation, HTTP API contract, 49 unit tests and the 171-assertion on-device e2e harness are all documented in the repo." data-zh="产品说明、整句切分 A/B 评测、HTTP API 契约、49 项单元测试与 171 项实机 e2e 断言均在项目文档中。">Product spec, sentence-splitting A/B evaluation, HTTP API contract, 49 unit tests and the 171-assertion on-device e2e harness are all documented in the repo.</p>
+            <div class="links">
+              <a class="pill" href="tv/docs/README.md" data-en="Product &amp; algorithm docs" data-zh="产品与算法文档">Product &amp; algorithm docs</a>
+              <a class="pill" href="tv/docs/API.md" data-en="HTTP API" data-zh="HTTP API">HTTP API</a>
+              <a class="pill" href="tv/docs/TEST_REPORT.md" data-en="Test report" data-zh="测试报告">Test report</a>
+              <a class="pill" href="data/README.md" data-en="Data regeneration" data-zh="数据重建说明">Data regeneration</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3 data-en="License &amp; credits" data-zh="开源协议与声明">License &amp; credits</h3>
+            <p data-en="MIT for original source code. Course titles, thumbnails, captions and audio belong to their respective creators and platforms; this project streams them on demand and does not redistribute them." data-zh="原创源码采用 MIT 协议。课程标题、封面、字幕与音频归原作者及平台所有，本项目仅按需在线获取，不作分发。">MIT for original source code. Course titles, thumbnails, captions and audio belong to their respective creators and platforms; this project streams them on demand and does not redistribute them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 Kael Zhang · <span data-en="Parrot Shadowing TV · MIT License" data-zh="鹦鹉跟读 TV · MIT 协议">Parrot Shadowing TV · MIT License</span></div>
+    <div><a href="https://github.com/KaelZhang321/shadowing-tv" data-en="Source on GitHub" data-zh="GitHub 仓库">Source on GitHub</a> · <a href="tv/dist/shadowing-tv.apk" data-en="Download APK" data-zh="下载 APK">Download APK</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img id="lbImg" alt="Screenshot preview"><p id="lbCap"></p></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

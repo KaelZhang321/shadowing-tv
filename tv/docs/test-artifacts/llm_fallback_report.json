@@ -1,0 +1,144 @@
+{
+  "time": "2026-12-22 01:54:04",
+  "serial": "<TV_IP>:5555",
+  "passed": 11,
+  "total": 11,
+  "results": [
+    {
+      "name": "服务端未配置 LLM：/api/health ready=true，videosReady=32，llm.configured=false",
+      "ok": true,
+      "detail": "{'configured': False, 'model': 'gpt-4o-mini', 'endpointHost': '', 'note': 'API Key 仅保存在服务端环境变量，不下发客户端、不写日志；未配置时客户端回退本地模板'}"
+    },
+    {
+      "name": "冷启动读取 /api/health：客户端 llm=false（不显示已配置，不发起 /api/ai）",
+      "ok": true,
+      "detail": "llm=False llmModel=gpt-4o-mini info=videos=32 vocab=1 done=2 level=2 wk=1/4 planWeek=1 todayMin=2 reviewN=0 reviewDue=0"
+    },
+    {
+      "name": "未配置：AI 单词解析直接走本地模板（aiSrc=local · aiSecs=6 · 无 ai_req 事件 · 无错误）",
+      "ok": true,
+      "detail": "aiSrc=local aiSecs=6 aiErr='' ai_req=0"
+    },
+    {
+      "name": "设置页显示 LLM 未配置（llm=0 · llmTestMs=-1）",
+      "ok": true,
+      "detail": "deckMs=43 corpusMs=132 prepareMs=-1 resolveMs=-1 firstAudioMs=-1 drawMs=7 maxDrawMs=28 frames=23 streamErrCnt=0 recCount=0 micErr= voice=1/1 base=http://<HOST_IP>:8765 llm=0 llmModel=gpt-4o-mini llmHost= llmTestMs=-1 serverVer=1.3.0 llmBusy=false"
+    },
+    {
+      "name": "设置页「测试 LLM 连接」：返回 llm_test ok=false err=not_configured（不报错崩溃，提示配置方法）",
+      "ok": true,
+      "detail": "{'evt': 'llm_test', 'ok': False, 'err': 'not_configured'}"
+    },
+    {
+      "name": "测试后设置页保持 llm=0 / llmTestMs=-1",
+      "ok": true,
+      "detail": "deckMs=43 corpusMs=132 prepareMs=-1 resolveMs=-1 firstAudioMs=-1 drawMs=9 maxDrawMs=32 frames=27 streamErrCnt=0 recCount=0 micErr= voice=1/1 base=http://<HOST_IP>:8765 llm=0 llmModel=gpt-4o-mini llmHost= llmTestMs=-1 serverVer=1.3.0 llmBusy=false"
+    },
+    {
+      "name": "服务端已配置但上游不可达：/api/health llm.configured=true · model=unreachable-model · host=127.0.0.1:1",
+      "ok": true,
+      "detail": "{'configured': True, 'model': 'unreachable-model', 'endpointHost': '127.0.0.1:1', 'note': 'API Key 仅保存在服务端环境变量，不下发客户端、不写日志；未配置时客户端回退本地模板'}"
+    },
+    {
+      "name": "冷启动读取 /api/health：客户端 llm=true · llmModel=unreachable-model",
+      "ok": true,
+      "detail": "llm=True model=unreachable-model"
+    },
+    {
+      "name": "已配置但上游不可达：真实 POST /api/ai → 失败 → 客户端回退本地模板（aiSrc=local · aiSecs=6 · aiErr 非空 · llm 仍为 true）",
+      "ok": true,
+      "detail": "resp={'evt': 'ai_resp', 'source': 'local', 'seq': 2, 'err': 'HTTP 502 llm_upstream_error URLError: <urlopen error [Errno 61] Connection refused>'} aiSrc=local aiSecs=6 aiErr='HTTP 502 llm_upstream_error URLError: <urlopen error [Errno 61] Connection refu…'"
+    },
+    {
+      "name": "已恢复 Mock LLM 配置：/api/health ready=true · llm.configured=true · model=mock-shadow-tutor",
+      "ok": true,
+      "detail": "{'configured': True, 'model': 'mock-shadow-tutor', 'endpointHost': '127.0.0.1:8790', 'note': 'API Key 仅保存在服务端环境变量，不下发客户端、不写日志；未配置时客户端回退本地模板'}"
+    },
+    {
+      "name": "应用恢复为 Mock LLM 已配置状态（首页就绪 · llm=true · mock-shadow-tutor）",
+      "ok": true,
+      "detail": "llm=True model=mock-shadow-tutor info=videos=32 vocab=1 done=2 level=2 wk=1/4 planWeek=1 todayMin=2 reviewN=0 reviewDue=0"
+    }
+  ],
+  "facts": {
+    "health_unconfigured": {
+      "ok": true,
+      "service": "shadowing-online",
+      "version": "1.3.0",
+      "ready": true,
+      "building": false,
+      "videosReady": 32,
+      "videosTotal": 32,
+      "errors": {},
+      "uptimeSec": 0,
+      "serverTime": "2026-12-22T01:53:47+08:00",
+      "llm": {
+        "configured": false,
+        "model": "gpt-4o-mini",
+        "endpointHost": "",
+        "note": "API Key 仅保存在服务端环境变量，不下发客户端、不写日志；未配置时客户端回退本地模板"
+      }
+    },
+    "unconfigured_ai": {
+      "aiSrc": "local",
+      "aiSecs": 6,
+      "aiModel": "",
+      "aiErr": "",
+      "ai_req_events": 0
+    },
+    "health_upstream_fail": {
+      "ok": true,
+      "service": "shadowing-online",
+      "version": "1.3.0",
+      "ready": true,
+      "building": false,
+      "videosReady": 32,
+      "videosTotal": 32,
+      "errors": {},
+      "uptimeSec": 0,
+      "serverTime": "2026-12-22T01:53:56+08:00",
+      "llm": {
+        "configured": true,
+        "model": "unreachable-model",
+        "endpointHost": "127.0.0.1:1",
+        "note": "API Key 仅保存在服务端环境变量，不下发客户端、不写日志；未配置时客户端回退本地模板"
+      }
+    },
+    "upstream_fail": {
+      "ai_req": {
+        "evt": "ai_req",
+        "kind": "word",
+        "seq": 2,
+        "model": "unreachable-model",
+        "promptChars": 172
+      },
+      "ai_resp": {
+        "evt": "ai_resp",
+        "source": "local",
+        "seq": 2,
+        "err": "HTTP 502 llm_upstream_error URLError: <urlopen error [Errno 61] Connection refused>"
+      },
+      "aiSrc": "local",
+      "aiSecs": 6,
+      "aiErr": "HTTP 502 llm_upstream_error URLError: <urlopen error [Errno 61] Connection refu…"
+    },
+    "health_mock_restored": {
+      "ok": true,
+      "service": "shadowing-online",
+      "version": "1.3.0",
+      "ready": true,
+      "building": false,
+      "videosReady": 32,
+      "videosTotal": 32,
+      "errors": {},
+      "uptimeSec": 0,
+      "serverTime": "2026-12-22T01:54:02+08:00",
+      "llm": {
+        "configured": true,
+        "model": "mock-shadow-tutor",
+        "endpointHost": "127.0.0.1:8790",
+        "note": "API Key 仅保存在服务端环境变量，不下发客户端、不写日志；未配置时客户端回退本地模板"
+      }
+    }
+  }
+}

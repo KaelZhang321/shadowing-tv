@@ -1,0 +1,172 @@
+Shadowing TV v1.3.0 实机 e2e · 2026-12-22 01:53:41 · 171/171 通过
+PASS 首页加载完成（在线目录 32 视频，全部抓取语料入库）  · videos=32 vocab=0 done=0 level=0 wk=0/4 planWeek=1 todayMin=0 reviewN=0 reviewDue=0
+PASS 版本号 / 页面信息  · versionName=1.3.0
+PASS 首页默认焦点 = 继续上次  · 继续上次
+PASS 首页导航节点齐全（新增 泛听 / 今日复习 / 听力自测定级 与 生词本 / 学习记录 / 设置）  · ['resume', 'today', 'shelf', 'shelf', 'listen', 'reviewOpen', 'levelTest', 'words', 'stats', 'settings']
+PASS 首页展示 8 周计划进度（第 1 周 · 本周 0/4 · 档位未测 · LLM 状态）  · videos=32 vocab=0 done=0 level=0 wk=0/4 planWeek=1 todayMin=0 reviewN=0 reviewDue=0
+PASS 启动即读取 /api/health：LLM 已配置（mock-shadow-tutor），客户端不持有 Key  · llm=True model=mock-shadow-tutor
+PASS 语料册展示全部 32 个视频（src=全部 level=全部 dur=全部 topic=全部）  · src=全部 level=全部 dur=全部 topic=全部 count=32 hidden=0 userLevel=0 shelfAll=false
+PASS 语料册筛选行 = 来源/分级/时长/主题（节点齐全）  · src=15 level=6 dur=6 topic=15
+PASS 语料册卡片节点 = openReal × 32  · openReal=32
+PASS 频道筛选生效：来源 TED  · src=TED level=全部 dur=全部 topic=全部 count=5 hidden=0 userLevel=0 shelfAll=false
+PASS 频道筛选生效：来源 TEDx Talks  · src=TEDx Talks level=全部 dur=全部 topic=全部 count=1 hidden=0 userLevel=0 shelfAll=false
+PASS 频道筛选生效：来源 TED-Ed  · src=TED-Ed level=全部 dur=全部 topic=全部 count=4 hidden=0 userLevel=0 shelfAll=false
+PASS 频道筛选生效：来源 BBC Learning English  · src=BBC Learning English level=全部 dur=全部 topic=全部 count=8 hidden=0 userLevel=0 shelfAll=false
+PASS 频道筛选生效：来源 Easy Languages  · src=Easy Languages level=全部 dur=全部 topic=全部 count=1 hidden=0 userLevel=0 shelfAll=false
+PASS 频道筛选生效：来源 Speak English With Vanessa  · src=Speak English With Vanessa level=全部 dur=全部 topic=全部 count=1 hidden=0 userLevel=0 shelfAll=false
+PASS 语料来自多个频道（连续切换 6 个来源筛选均不同且各有课程）  · ['来源 TED', '来源 TEDx Talks', '来源 TED-Ed', '来源 BBC Learning English', '来源 Easy Languages', '来源 Speak English With Vanessa']
+PASS 筛选可回到「全部 32」  · src=全部 level=全部 dur=全部 topic=全部 count=32 hidden=0 userLevel=0 shelfAll=false
+PASS 方向键可从筛选行进入视频卡片  · fl=Do schools kill creativity?
+PASS 卡片可连续下移（列表滚动，焦点始终在视频卡片上）  · Do schools kill creativity? → Neil's difficult summer job in Canad…
+PASS 卡片 OK 直接开练第 1 节（在线取字幕 → 跟读主屏自动播放）  · fa=primary step=0 playing=True
+PASS 在线取流成功（/api/stream 解析直链 + prepareAsync；resolveMs / prepareMs 有值）  · resolveMs=0 prepareMs=97
+PASS 首帧出声时间已记录（firstAudioMs）  · s=1/6 elapsedMs=0 resolveMs=0 prepareMs=97 firstAudioMs=246 streamErr= recOk=false recMs=0 shadow=0 recPurpose=record score=-1 quick=0 stepNo=2/7 stepName=小声跟读 2 遍
+PASS 返回键：跟读主屏 → 小节句子清单（列出本节句子）  · sec=0 sents=6 ps=0
+PASS 返回键：句子清单 → 视频分段 / 小节地图（segs / rests 在线加载）  · segs=3 rests=8 secIdx=0 loaded=true
+PASS 返回键：小节地图 → 语料册  · shelf
+PASS 跟读主屏胶囊精简为 4 个 + 上下句（replay / primary / shadow / menuOpen / prev / next）  · ['replay', 'primary', 'shadow', 'menuOpen', 'prev', 'next']
+PASS 跟读主屏默认焦点 = 主操作（播放）  · 暂停 / foc=1
+PASS 重进跟读主屏：复用已取好的在线流并立即出声（不重复下载 / 不落地文件）  · stream=ready info=s=1/6 elapsedMs=1111 resolveMs=0 prepareMs=97 firstAudioMs=246 streamErr= recOk=false recMs=0 shadow=0 recPurpose=record score=-1 quick=0 stepNo=2/7 stepName=小声跟读 2 遍 新取流事件=0
+PASS 自动按遍数推进（第 2 步跟读 2 遍：repeat 0 重播 → repeat 1 进下一步；第 3 步同步 1 遍 → 到达第 4 步）  · [(1, 0, 0), (1, 1, 1), (2, 0, 1)]
+PASS 自动到达第 4 步（确认步）且不自动播放；主按钮变为「进入难点屏」  · step=3 playing=False fl=进入难点屏
+PASS 「更多」二级菜单 7 项 + 返回（n=8）  · ['menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuClose']
+PASS 菜单焦点 0 = 字幕  · fl=字幕 fa=menuItem
+PASS 菜单「字幕」：切换字幕开关并返回主屏  · cc True → False
+PASS 「更多」二级菜单 7 项 + 返回（n=8）  · ['menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuClose']
+PASS 菜单焦点 1 = 语速  · fl=语速 fa=menuItem
+PASS 菜单「语速」：1.0x → 0.8x 慢速精听  · speed=0.8
+PASS 「更多」二级菜单 7 项 + 返回（n=8）  · ['menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuClose']
+PASS 菜单焦点 1 = 语速  · fl=语速 fa=menuItem
+PASS 菜单「语速」：0.8x → 1.0x 原速  · speed=1.0
+PASS 「更多」二级菜单 7 项 + 返回（n=8）  · ['menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuClose']
+PASS 菜单焦点 2 = 选词查词  · fl=选词查词 fa=menuItem
+PASS 菜单「选词查词」：进入选词模式（隐藏答案词高亮）  · wordMode=True fl=进入难点屏
+PASS 选词模式 ←→ 只移动词光标（不切句）  · wIdx 0→1 s=0
+PASS OK 打开单词卡（单词 + 原句语境）  · word=be raw=are ctx=1 fa=aiWord
+PASS 加入生词本（vocab 0→1，按钮变「移出」）  · vocab=1 fl=移出生词本
+PASS AI 解析 · 单词：经服务端 /api/ai 代理 LLM（mock-shadow-tutor）返回 5 段并标注来源  · aiKind=word aiSrc=llm aiModel=mock-shadow-tutor aiSecs=5 resp={'evt': 'ai_resp', 'source': 'llm', 'seq': 1, 'model': 'mock-shadow-tutor', 'chars': 154, 'secs': 5, 'ms': 11}
+PASS 查看 LLM 提示词（prompt=true）  · prompt=True
+PASS 浮层返回顺序：提示词 → 解析 → 单词卡 → 选词  · wordMode=True
+PASS ↑ 退出选词模式回到主按钮  · fa=primary
+PASS 「更多」二级菜单 7 项 + 返回（n=8）  · ['menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuClose']
+PASS 菜单焦点 3 = AI 讲整句  · fl=AI 讲整句 fa=menuItem
+PASS 菜单「AI 讲整句」：经 /api/ai 代理 LLM 返回 5 段并标注来源（LLM 生成 · mock-shadow-tutor）  · aiKind=sent aiSecs=5 aiSrc=llm model=mock-shadow-tutor req={'evt': 'ai_req', 'kind': 'sent', 'seq': 3, 'model': 'mock-shadow-tutor', 'promptChars': 183} resp={'evt': 'ai_resp', 'source': 'llm', 'seq': 3, 'model': 'mock-shadow-tutor', 'chars': 158, 'secs': 5, 'ms': 1}
+PASS 关闭 AI 整句解析后焦点回主按钮  · primary
+PASS 「更多」二级菜单 7 项 + 返回（n=8）  · ['menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuClose']
+PASS 菜单焦点 4 = 复读次数  · fl=复读次数 fa=menuItem
+PASS 菜单「复读次数」打开浮层（4 行 -/+、4 预设、完成；默认 1,2,1,3 = 7 遍）  · 1,2,1,3 = 7
+PASS 自定义加减：盲听 1→2，共 8 遍  · 2,2,1,3 = 8
+PASS 快速预设：每步 3 遍（1,2,1,3→3,3,3,3，共 12 遍）  · 3,3,3,3 = 12
+PASS 返回键关闭复读浮层回主按钮  · primary
+PASS 「更多」二级菜单 7 项 + 返回（n=8）  · ['menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuClose']
+PASS 菜单焦点 6 = 语音助手  · fl=语音助手 fa=menuItem
+PASS 菜单「语音助手」打开语音浮层并开始听写（3 个按钮）  · ['voiceRetry', 'voiceSystem', 'voiceClose']
+PASS 返回键关闭语音浮层回主按钮  · primary
+PASS 难点屏列出预标音变点（默认勾选前 3）  · items=5 checked=3
+PASS 难点屏默认焦点 = 第 1 个难点  · fa=mark
+PASS OK 切换单个难点勾选  · 3 → 2
+PASS 方向键可到达「进入下一步」按钮  · 进入下一步
+PASS 确认返回后进入第 5 步「不看原文跟读 3 遍」  · step=4 playing=True
+PASS 新预设 3 遍生效：第 5 步连播 3 遍（lap act: 0,0,1）后进入第 6 步  · [(0, 0), (1, 0), (2, 1)]
+PASS 到第 6 步「单练难点」停止并等待确认  · step=5 playing=False fl=进入单练
+PASS 进入第 7 步「录音对比」确认步（不自动播放，主按钮 = 开始录音）  · step=6 playing=False fl=开始录音
+PASS 焦点 → 跟读评分胶囊  · fl=跟读评分
+PASS OK 触发跟读：shadow_start（先听原声，播完自动录音）  · {'evt': 'shadow_start', 'step': 6, 's': 0, 'playing': False}
+PASS 原声播完自动开始跟读录音（rec_start purpose=shadow，不改变当前步骤）  · {'evt': 'rec_start', 'purpose': 'shadow', 'step': 6, 's': 0}
+PASS 跟读录音中状态（recording=true purpose=shadow，主按钮 = 结束并评分）  · fl=结束跟读并评分 recording=True
+PASS OK 结束跟读并生成录音（1.5s–30s）  · durMs=4200 avgDb=-65 onsetMs=-1 pauseRatio=0.0 src=VOICE_RECOGNITION
+PASS 本地信号评分输出完整（总分/等级/节奏/完整/流利/音量/起音/对照时长）  · {'evt': 'score', 'valid': False, 'total': 0, 'grade': '未检测到人声', 'rhythm': 0, 'complete': 0, 'fluency': 0, 'volume': 0, 'onset': 0, 'corr': 0.0, 'purpose': 'shadow', 'refDurMs': 730, 'recDurMs': 4200, 'recWpm': 0, 'pauseCount': 0, 'quick': False, 'baseline': False, 'baselines': 0}
+PASS 本机麦克风无有效人声：如实给出「未检测到人声 · 0 分」，不编造分数  · 未检测到人声
+PASS 评分后自动进入「跟读评分 · 录音对比」页（4 按钮：重听原句/播放录音/再读一次/完成）  · ['cmpListen', 'cmpPlayRec', 'cmpRerecord', 'cmpDone']
+PASS 评分页默认焦点 = 再读一次（foc=2 / cmpRerecord）  · foc=2 fl=再读一次（听原声→自动录音→评分）
+PASS 评分页数据：录音包络帧 / 总分 / 等级 / 5 分项与评分事件一致  · recOk=true recMs=4200 onsetMs=-1 pauseRatio=0.00 env=84 score=0 valid=false grade=未检测到人声 rhythm=0 complete=0 fluency=0 volume=0 onset=0 purpose=shadow recWpm=0 pauseCount=0 quick=0 baselines=0
+PASS 评分页 4 个按钮方向键全部可达（重听原句/播放录音/再读一次/完成）  · 完成
+PASS 「再读一次」：自动回到跟读主屏并重新听原声 → 开始录音  · {'evt': 'rec_start', 'purpose': 'shadow', 'step': 6, 's': 0}
+PASS 第二次跟读评分完成并回到评分页（foc=2 再读一次）  · fa=cmpRerecord score=0
+PASS 评分页「完成」→ 小节小结（已完成 1 节）  · chunks=5 reviewed=0 due=0 done=1
+PASS OK 将高频词块加入明日复习（reviewed 0→1）  · chunks=5 reviewed=1 due=0 done=1
+PASS 下一节：进入小节 2 第 1 句第 1 步并自动开播（焦点 = 主按钮）  · playing=True step=0 s=0 fa=primary
+PASS 返回 → 小节句子清单显示当前为小节 2  · sec=1 sents=5 ps=0
+PASS V 键打开语音指令浮层（modal=voice，listening=true，焦点 = 重新听 / 交给电视助手 / 关闭）  · na=['voiceRetry', 'voiceSystem', 'voiceClose'] fl=重新听
+PASS 已接通电视自带语音识别服务（voice_sr: start → ready → speech_begin）  · start/ready/speech_begin
+PASS 听写结束后浮层给出明确结果或提示（识别文字 / 未检测到说话 + 示例指令）  · voiceErr=没有检测到说话（请确认麦克风可用） voiceText=
+PASS 「交给电视助手」调用系统 ACTION_ASSIST（voice_system ok=true）  · {'evt': 'voice_system', 'ok': True}
+PASS 电视系统智能助手被真实拉起（前台窗口 = Sony AssistProxyActivity）  · mCurrentFocus=Window{ce6d4d3 u0 com.sony.dtv.searchapp/com.sony.dtv.assist.AssistProxyActivity}
+PASS 从系统助手返回应用，语音浮层已自动收起  · page=section modal=
+PASS 系统意图 MEDIA_PLAY_FROM_SEARCH「跟读评分」→ 解析为 shadow 并执行  · cmd=shadow ok=True src=intent
+PASS 语音指令「跟读评分」从首页直接进入跟读主屏：听原声 → 自动录音  · {'evt': 'rec_start', 'purpose': 'shadow', 'step': 0, 's': 0}
+PASS 语音触发跟读后焦点在主按钮（primary），录音中按 OK 即可结束并评分  · fa=primary fl=播放
+PASS 语音指令「跟读评分」闭环：录音中按 OK 结束 → 评分 → 评分页  · recOk=true recMs=3200 onsetMs=-1 pauseRatio=0.00 env=64 score=0 valid=false grade=未检测到人声 rhythm=0 complete=0 fluency=0 volume=0 onset=0 purpose=shadow recWpm=0 pauseCount=0 quick=0 baselines=0
+PASS 语音指令「查词 abandon」→ 直接打开单词卡（无需先进跟读主屏）  · word=abandon raw=abandon cmd=lookup:abandon
+PASS 返回键关闭单词卡  · modal=
+PASS 未匹配的语音文本：打开语音浮层提示「没有匹配到指令」+ 示例指令  · 没有匹配到指令「今天天气怎么样」
+PASS 返回键关闭未匹配提示浮层  · modal= page=practice
+PASS 语音指令「打开电视助手」→ 调起 Sony 系统助手  · mCurrentFocus=Window{a8c8645 u0 com.sony.dtv.searchapp/com.sony.dtv.assist.AssistProxyActivity}
+PASS 设置与诊断页展示在线服务、绘制性能、语音调用计数  · deckMs=44 corpusMs=213 prepareMs=97 resolveMs=0 firstAudioMs=246 drawMs=12 maxDrawMs=75 frames=918 streamErrCnt=0 recCount=3 micErr= voice=5/2 base=http://<HOST_IP>:8765 llm=1 llmModel=mock-shadow-tutor llmHost=127.0.0.1:8790 llmTestMs=-1 serverVer=1.3.0 llmBusy=false
+PASS 设置页展示 LLM 代理状态：已配置 · mock-shadow-tutor · 服务端 v1.3.0（客户端不持有 Key）  · na=['reload', 'llmTest'] info=deckMs=44 corpusMs=213 prepareMs=97 resolveMs=0 firstAudioMs=246 drawMs=12 maxDrawMs=75 frames=918 streamErrCnt=0 recCount=3 micErr= voice=5/2 base=http://<HOST_IP>:8765 llm=1 llmModel=mock-shadow-tutor llmHost=127.0.0.1:8790 llmTestMs=-1 serverVer=1.3.0 llmBusy=false
+PASS 设置页「测试 LLM 连接」成功（POST /api/ai 返回 mock-shadow-tutor）  · {'evt': 'llm_test', 'ok': True, 'model': 'mock-shadow-tutor', 'ms': 1, 'chars': 158}
+PASS 学习记录页可进入（8 周计划 / 本周目标 / 今日专注 / 复习入口；完成 1 节 · 连续 1 天 · 1 项待复习）  · na=['reviewOpen'] info=focusSec=82 doneSecs=1 streak=1 wk=1 planWeek=1 reviewN=1 reviewDue=0 baseN=0 baseWpm=0 basePauses=0 prevWpm=0
+PASS 深链 shadowingtv://words → 生词本 · 词库（含 vocab=1）  · tab=0 items=1 total=1 vocab=1
+PASS 深链 shadowingtv://shelf → 在线语料册（32 视频）  · src=全部 level=全部 dur=全部 topic=全部 count=32 hidden=0 userLevel=0 shelfAll=false
+PASS 深链 shadowingtv://compare → 跟读评分页（上次评分保留）  · recOk=true recMs=3200 onsetMs=-1 pauseRatio=0.00 env=64 score=0 valid=false grade=未检测到人声 rhythm=0 complete=0 fluency=0 volume=0 onset=0 purpose=shadow recWpm=0 pauseCount=0 quick=0 baselines=0
+PASS 深链 shadowingtv://home → 首页  · home
+PASS 首页快捷卡片方向键可达「听力自测定级」（继续上次 ↓ 再 →）  · fl=听力自测定级
+PASS 自测定级页：3 个档位 + 3 句试听（levelPlay）+ 回首页 / 语料册  · ['levelPick', 'levelPick', 'levelPick', 'levelPlay', 'levelPlay', 'levelPlay', 'levelBack', 'shelf']
+PASS 首次进入：档位未测（userLevel=0）· 3 句自测 · 默认焦点 = 档位 1（泛听档）  · userLevel=0 sents=3 shelfAll=false foc=0 fa=levelPick
+PASS 选「精练档（70–90%）」：level_pick=2 即时生效，userLevel 0→2  · userLevel=2 sents=3 shelfAll=false / ev={'evt': 'level_pick', 'level': 2, 'shelfLevel': '全部'}
+PASS 精练档语料册自动隐藏 B2：显示 24 / 隐藏 8（总 32）  · src=全部 level=全部 dur=全部 topic=全部 count=24 hidden=8 userLevel=2 shelfAll=false
+PASS 语料册档位条「显示全部难度」方向键可达（默认焦点在筛选行，↑ 到档位条）  · fl=显示全部难度（忽略档位）
+PASS 「显示全部难度（忽略档位）」：shelfAll=true，隐藏 0 / 显示 32  · src=全部 level=全部 dur=全部 topic=全部 count=32 hidden=0 userLevel=2 shelfAll=true
+PASS 再按一次恢复按档位隐藏（24 / 隐藏 8）  · src=全部 level=全部 dur=全部 topic=全部 count=24 hidden=8 userLevel=2 shelfAll=false
+PASS 从语料册「听力自测定级」再进：默认焦点落在当前档位（foc=1 精练档）  · foc=1 fl=选档 精练档（能听懂 70–90% 的内容）
+PASS 选「暂缓档（<70%）」：userLevel 2→3  · userLevel=3 sents=3 shelfAll=false
+PASS 暂缓档语料册只显示 A2：显示 8 / 隐藏 24（B1+B2）  · src=全部 level=全部 dur=全部 topic=全部 count=8 hidden=24 userLevel=3 shelfAll=false
+PASS 返回首页：档位同步显示「精练档」（level=2）  · videos=32 vocab=1 done=1 level=2 wk=1/4 planWeek=1 todayMin=1 reviewN=1 reviewDue=0
+PASS 学习记录页可进入（8 周计划 / 复习队列 / 基线卡；记录泛听前专注秒数）  · focusSec=82 doneSecs=1 streak=1 wk=1 planWeek=1 reviewN=1 reviewDue=0 baseN=0 baseWpm=0 basePauses=0 prevWpm=0
+PASS 首页快捷卡片方向键可达「泛听模式」  · fl=泛听模式
+PASS 进入泛听页即自动播放（listen_play：vid/sec/s/durMs；不进入七步法步骤）  · {'evt': 'listen_play', 'vid': 'HHLfkHkUc14', 'sec': 1, 's': 0, 'durMs': 1560}
+PASS 泛听状态：连续播放中 · 当前句进度锚点 · 专注按播放计（不计遍数 / 不评分）  · vid=HHLfkHkUc14 sec=1 s=0/5 on=true paused=false stream=ready todayMin=1
+PASS OK 暂停泛听（listenPaused=true，仍停留泛听页）  · paused=True fl=继续泛听
+PASS 暂停 10 秒期间不自动切句（无 listen_play，当前句不变）  · listen_play=0 s=1→1
+PASS OK 继续泛听（listenPaused=false）  · vid=HHLfkHkUc14 sec=1 s=1/5 on=true paused=false stream=ready todayMin=1
+PASS 返回键离开泛听页 → 首页（停止播放，不改变跟读步数 / 小结）  · page=home quick=False stepTotal=7
+PASS 泛听只累计真正播放时间：播放约 5–7 秒 → 专注 +8 秒（暂停 10 秒未计入；若计放应 ≥14 秒）  · delta=8 (pause 10s)
+PASS 学习记录同步更新（8 周计划第 1 周 · 本周打卡 1/4 · 完成 1 节 · 复习队列 1 项）  · focusSec=90 doneSecs=1 streak=1 wk=1 planWeek=1 reviewN=1 reviewDue=0 baseN=0 baseWpm=0 basePauses=0 prevWpm=0
+PASS 跟读主屏默认七步法（quick=false · stepTotal=7）  · quick=False stepTotal=7
+PASS 「更多」二级菜单 7 项 + 返回（n=8）  · ['menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuClose']
+PASS 菜单焦点 5 = 快练 3 步  · fl=快练 3 步 fa=menuItem
+PASS 更多 →「快练 3 步」：quick=true，共 3 步（第 1/3 步 盲听），自动播放  · info=s=1/5 elapsedMs=0 resolveMs=0 prepareMs=97 firstAudioMs=246 streamErr= recOk=true recMs=3200 shadow=0 recPurpose=shadow score=0 quick=1 stepNo=1/3 stepName=盲听 ev={'evt': 'quick_toggle', 'quick': True, 's': 0}
+PASS 快练自动推进：盲听 1 遍 → 第 2 / 3 步「同步朗读」（step=2，lap act=1）  · info=s=1/5 elapsedMs=0 resolveMs=0 prepareMs=97 firstAudioMs=246 streamErr= recOk=true recMs=3200 shadow=0 recPurpose=shadow score=0 quick=1 stepNo=2/3 stepName=同步朗读 ev={'evt': 'lap', 'step': 0, 'repeat': 0, 'act': 1, 'quick': True}
+PASS 同步朗读 1 遍 → 第 3 / 3 步「录音对比」确认步（等待 OK 开始录音）  · info=s=1/5 elapsedMs=0 resolveMs=0 prepareMs=97 firstAudioMs=246 streamErr= recOk=true recMs=3200 shadow=0 recPurpose=shadow score=0 quick=1 stepNo=3/3 stepName=录音对比 fl=开始录音 ev={'evt': 'lap', 'step': 2, 'repeat': 0, 'act': 1, 'quick': True}
+PASS 快练第 3 步 OK 开始录音（rec_start purpose=record）  · {'evt': 'rec_start', 'purpose': 'record', 'step': 6, 's': 0}
+PASS 快练录音结束 → 本地评分（quick=true）→ 自动进入评分页  · valid=False total=0 quick=True
+PASS 本机麦克风未检测到有效人声（valid=false）：不编造基线（baseline=false，baseN 保持 0）  · valid=False baseline=False baseN=0 baselines=0
+PASS 快练完成 → 评分页「完成」→ 小节小结（已加入复习 1 项，已完成 2 节）  · chunks=5 reviewed=1 due=0 done=2
+PASS 小节小结「今日复习」按钮可达（→→ 从下一节经回首页到今日复习）  · fl=今日复习
+PASS 复习页：1 项待复习（今日加入 · 明天到期 due=0 · 第 1 轮间隔 1 天）+ 回首页  · na=['reviewPlay', 'reviewKnow', 'reviewForgot', 'reviewBack'] info=items=1 due=0 shown=1 stage0=1 firstDue=1 firstStage=0 fa=reviewPlay
+PASS 「原声带读」在线播放词块原句（review_play：vid/startMs/durMs/text）  · {'evt': 'review_play', 'vid': 'HHLfkHkUc14', 'startMs': 1350, 'durMs': 730, 'text': 'How are you'}
+PASS 「记住了」：+1 档 → 第 2 轮 · 间隔 3 天（firstDue=3 firstStage=1，仍在队列）  · items=1 due=0 shown=1 stage0=1 firstDue=3 firstStage=1 ev={'evt': 'review_know', 'text': 'How are you', 'mastered': False, 'left': 1}
+PASS 「忘了」：回到今天到期（firstDue=0 firstStage=0 · 今日到期 1 项）  · items=1 due=1 shown=1 stage0=1 firstDue=0 firstStage=0 ev={'evt': 'review_forgot', 'text': 'How are you', 'due': 20809}
+PASS 连续「记住了」按 1 → 3 → 7 → 15 天推进，第 4 轮掌握后移出队列  · [(False, 1), (False, 1), (False, 1), (True, 0)]
+PASS 掌握移出后复习页空态：na=[reviewBack] · 焦点回到「回首页」· items=0 firstStage=-1  · na=['reviewBack'] fa=reviewBack info=items=0 due=0 shown=0 stage0=0 firstDue=0 firstStage=-1
+PASS 回首页：今日复习卡片同步为 0 项（reviewN=0 reviewDue=0）  · videos=32 vocab=1 done=2 level=2 wk=1/4 planWeek=1 todayMin=2 reviewN=0 reviewDue=0
+PASS 离开小结再进跟读主屏：快练状态保留（quick=true · 第 3/3 步 录音对比）  · s=1/5 elapsedMs=0 resolveMs=0 prepareMs=97 firstAudioMs=246 streamErr= recOk=true recMs=2800 shadow=0 recPurpose=record score=0 quick=1 stepNo=3/3 stepName=录音对比
+PASS 「更多」二级菜单 7 项 + 返回（n=8）  · ['menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuItem', 'menuClose']
+PASS 菜单焦点 5 = 快练 3 步  · fl=快练 3 步 fa=menuItem
+PASS 更多 →「快练 3 步」再按一次切回完整七步法（quick=false · 7 步 · 从第 1 步盲听开始）  · info=s=1/5 elapsedMs=0 resolveMs=0 prepareMs=97 firstAudioMs=246 streamErr= recOk=true recMs=2800 shadow=0 recPurpose=record score=0 quick=0 stepNo=1/7 stepName=盲听 3 遍 ev={'evt': 'quick_toggle', 'quick': False, 's': 0}
+PASS 系统语音意图「泛听模式」→ 直接进入泛听页连续播放（浮层已关闭）  · cmd=listen info=vid=HHLfkHkUc14 sec=1 s=0/5 on=true paused=false stream=ready todayMin=2
+PASS 系统语音意图「快练」→ 从首页直接进入跟读主屏并开启快练 3 步（quick=true）  · info=s=1/5 elapsedMs=0 resolveMs=0 prepareMs=97 firstAudioMs=246 streamErr= recOk=true recMs=2800 shadow=0 recPurpose=record score=0 quick=1 stepNo=1/3 stepName=盲听
+PASS 再说一次「快练」→ 在跟读主屏切回七步法（quick=false · 7 步）  · s=1/5 elapsedMs=0 resolveMs=0 prepareMs=97 firstAudioMs=246 streamErr= recOk=true recMs=2800 shadow=0 recPurpose=record score=0 quick=0 stepNo=1/7 stepName=盲听 3 遍
+PASS 系统语音意图「开始复习」→ 直接进入今日复习页（队列已清空，显示空态）  · na=['reviewBack'] info=items=0 due=0 shown=0 stage0=0 firstDue=0 firstStage=-1
+PASS 系统语音意图「听力自测」→ 打开 3 句自测定级页（当前档位 = 精练档）  · fl=选档 精练档（能听懂 70–90% 的内容） foc=1
+PASS 系统语音意图「8 周计划」→ 学习记录页（第 1 / 8 周 · 本周打卡 1 / 4 次 · 基线采样与对比卡）  · focusSec=114 doneSecs=2 streak=1 wk=1 planWeek=1 reviewN=0 reviewDue=0 baseN=0 baseWpm=0 basePauses=0 prevWpm=0
+PASS 深链 shadowingtv://listen → 进入泛听页并自动播放  · vid=HHLfkHkUc14 sec=1 s=0/5 on=true paused=false stream=ready todayMin=2
+PASS 深链 shadowingtv://level → 听力自测定级页（保留档位与默认焦点）  · foc=1 fl=选档 精练档（能听懂 70–90% 的内容）
+PASS 深链 shadowingtv://review → 今日复习页（队列已清空显示空态）  · items=0 due=0 shown=0 stage0=0 firstDue=0 firstStage=-1
+PASS 重启后复读预设仍为 3/3/3/3 = 12 遍  · 3,3,3,3 = 12
+PASS 重启后生词本 / 完成小节保留  · videos=32 vocab=1 done=2 level=2 wk=1/4 planWeek=1 todayMin=2 reviewN=0 reviewDue=0
+PASS 重启后新状态保留：档位精练档（userLevel=2）· 七步法（非快练）· 复习队列 0 项 · 8 周计划  · videos=32 vocab=1 done=2 level=2 wk=1/4 planWeek=1 todayMin=2 reviewN=0 reviewDue=0
+PASS 重启后基线采样次数一致（baseN=0）  · baseN=0
+PASS 重启后重新拉取 /api/health：LLM 已配置（mock-shadow-tutor）  · llm=True model=mock-shadow-tutor
+PASS 重启后语料册按精练档隐藏 B2（显示 24 / 隐藏 8 · shelfAll=false）  · src=全部 level=全部 dur=全部 topic=全部 count=24 hidden=8 userLevel=2 shelfAll=false
+PASS 重启后学习记录保留：专注秒数 115 → 115 · 完成 2 节 · 复习 0 项  · focusSec=115 doneSecs=2 streak=1 wk=1 planWeek=1 reviewN=0 reviewDue=0 baseN=0 baseWpm=0 basePauses=0 prevWpm=0

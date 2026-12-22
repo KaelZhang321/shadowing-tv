@@ -1,0 +1,101 @@
+{
+  "version": "1.4.0",
+  "generatedAt": "2026-12-22 07:44:03",
+  "brand": {
+    "appName": "鹦鹉跟读 TV",
+    "logo": "tools/make_brand_assets.py",
+    "assets": [
+      "ic_launcher.png",
+      "banner.png"
+    ]
+  },
+  "catalog": {
+    "topics": 25,
+    "lessons": 1712,
+    "types": {
+      "audio": 643,
+      "video": 1,
+      "youtube": 1068
+    },
+    "levels": {
+      "A1": 88,
+      "A2": 190,
+      "B1": 988,
+      "B2": 353,
+      "C1": 92,
+      "C2": 1
+    },
+    "youtubeIdsResolved": 1068
+  },
+  "cache": {
+    "uniqueVideos": 1042,
+    "status": {
+      "human": 731,
+      "fail": 196,
+      "retry": 114,
+      "auto": 1
+    }
+  },
+  "corpus": {
+    "videos": 764,
+    "sizeBytes": 14575402,
+    "totalSentences": 20041,
+    "levels": {
+      "B1": 362,
+      "B2": 263,
+      "A2": 137,
+      "C1": 2
+    },
+    "channels": 274,
+    "topics": 17
+  },
+  "server": {
+    "videosReady": 764,
+    "videosTotal": 764,
+    "errors": {},
+    "catalogBytes": 1482549,
+    "catalogMs": 59
+  },
+  "sentenceEval": {
+    "videos": 120,
+    "legacy": {
+      "句数": 2771,
+      "整句率%": 76.6,
+      "逗号结尾%": 8.4,
+      "小写开头%": 21.8,
+      "平均词数": 14.8,
+      ">22词%": 14.1,
+      "平均时长ms": 6274.4,
+      "<700ms碎片": 44,
+      ">15s长句%": 10.1,
+      "首词距句首ms": 118.3,
+      "末词距句尾ms": 1299.2,
+      "末词<120ms%": 4.0,
+      "相邻重叠": 25,
+      "中位间隙ms": 104.5
+    },
+    "new": {
+      "句数": 2727,
+      "整句率%": 76.9,
+      "逗号结尾%": 5.9,
+      "小写开头%": 21.7,
+      "平均词数": 15.1,
+      ">22词%": 21.3,
+      "平均时长ms": 5978.0,
+      "<700ms碎片": 3,
+      ">15s长句%": 5.9,
+      "首词距句首ms": 77.8,
+      "末词距句尾ms": 599.4,
+      "末词<120ms%": 0.3,
+      "相邻重叠": 0,
+      "中位间隙ms": 355.0
+    }
+  },
+  "tests": {
+    "unit": "49/49",
+    "apkSha256": "15750991c7293cd7f6528b8d656b368b0fefbe65dedeb92fa5670b5defddb53e",
+    "apkBytes": 275041,
+    "e2e": "pending (TV wifi offline, adb disconnected)",
+    "llmFallback": "pending (requires adb)"
+  }
+}
